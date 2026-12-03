@@ -177,13 +177,13 @@
           barber_id: "usta-mustafa",
           barber_name: "Mustafa Fidan",
           services: [
-            { id: "klasik-sac-kesimi", name: "Klasik Saç Kesimi", duration: 30, priceText: "Fiyat Belirlenecek" },
+            { id: "klasik-sac-kesimi", name: "Klasik Saç Kesimi", duration: 30, priceText: "400 ₺" },
           ],
           services_json: JSON.stringify([
-            { id: "klasik-sac-kesimi", name: "Klasik Saç Kesimi", duration: 30, priceText: "Fiyat Belirlenecek" },
+            { id: "klasik-sac-kesimi", name: "Klasik Saç Kesimi", duration: 30, priceText: "400 ₺" },
           ]),
           total_duration: 30,
-          total_price_text: "Fiyat Belirlenecek",
+          total_price_text: "400 ₺",
           appointment_date: targetDate,
           appointment_time: "11:00",
           notes: "Örnek demo slot kaydı",
@@ -198,13 +198,13 @@
           barber_id: "usta-emre",
           barber_name: "Emre Kaya",
           services: [
-            { id: "sac-sakal-komple", name: "Saç + Sakal Komple Tasarım", duration: 50, priceText: "Fiyat Belirlenecek" },
+            { id: "sac-sakal-komple", name: "Saç + Sakal Komple Tasarım", duration: 50, priceText: "600 ₺" },
           ],
           services_json: JSON.stringify([
-            { id: "sac-sakal-komple", name: "Saç + Sakal Komple Tasarım", duration: 50, priceText: "Fiyat Belirlenecek" },
+            { id: "sac-sakal-komple", name: "Saç + Sakal Komple Tasarım", duration: 50, priceText: "600 ₺" },
           ]),
           total_duration: 50,
-          total_price_text: "Fiyat Belirlenecek",
+          total_price_text: "600 ₺",
           appointment_date: targetDate,
           appointment_time: "14:30",
           notes: "Örnek demo slot kaydı",

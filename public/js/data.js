@@ -120,7 +120,7 @@
       name: "Buharlı Derinlemesine Cilt Bakımı",
       desc: "Sıcak buhar, siyah nokta temizliği, arındırıcı peeling, nemlendirici serum ve yüz masajı.",
       duration: 30,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 400)
+      price: 700,
     },
     {
       id: "siyah-altin-maske",
@@ -128,7 +128,7 @@
       name: "Siyah / Altın Soyulabilir Maske",
       desc: "Gözenekleri sıkılaştıran, fazla yağı ve ölü deriyi arındıran aktif karbon veya altın kolajen maske.",
       duration: 15,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 180)
+      price: 350,
     },
     {
       id: "agda-kas-duzenleme",
@@ -136,7 +136,7 @@
       name: "Yanak, Kulak, Burun Ağda & Kaş Düzenleme",
       desc: "Hassas bölgeler için hijyenik ağda uygulaması ve doğal ifadeyi bozmadan kaş form düzenlemesi.",
       duration: 15,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 150)
+      price: 400,
     },
     {
       id: "keratin-bakim",
@@ -144,7 +144,7 @@
       name: "Keratin Bakım & Saç Güçlendirme",
       desc: "Kuru, yıpranmış veya kabaran saçları onaran, yumuşaklık ve parlaklık kazandıran profesyonel keratin kürü.",
       duration: 45,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 500)
+      price: 1000,
     },
     {
       id: "beyaz-kapatma-renklendirme",
@@ -152,7 +152,7 @@
       name: "Doğal Beyaz Kapatma & Renklendirme",
       desc: "Doğal saç tonuyla bütünleşen, yapay durmayan amonyaksız beyaz kapatma veya ton eşitleme.",
       duration: 40,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 450)
+      price: 1000,
     },
 
     // --- VIP & Damat Paketleri (paket) ---
@@ -162,7 +162,7 @@
       name: "Fidan VIP Komple Bakım Paketi",
       desc: "Anatomik saç kesimi, sıcak havlulu sakal tıraşı, buharlı cilt bakımı, maske, ağda ve tonik masajı bir arada.",
       duration: 75,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 950)
+      price: 5000,
     },
     {
       id: "ozel-damat-tirasi",
@@ -170,7 +170,7 @@
       name: "Özel Damat Tıraşı & Hazırlık Paketi",
       desc: "En özel gününüz için saç-sakal tasarımı, buharlı cilt bakımı, altın maske, keratin fön ve VIP salon ikramları.",
       duration: 90,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 1500)
+      price: 7000,
     },
   ];
 
@@ -289,12 +289,23 @@
   }
 
   /**
-   * Hizmet fiyatını okunabilir metne çevirir (`350 ₺` veya `Fiyat Belirlenecek`).
+   * Sayıyı Türkçe binlik ayracıyla (`1.000`) biçimlendirir.
+   */
+  function formatCurrencyAmount(amount) {
+    try {
+      return `${Number(amount).toLocaleString("tr-TR")} ${shop.currency}`;
+    } catch {
+      return `${amount} ${shop.currency}`;
+    }
+  }
+
+  /**
+   * Hizmet fiyatını okunabilir metne çevirir (`1.000 ₺` veya `Fiyat Belirlenecek`).
    */
   function formatServicePrice(service) {
     const effective = getEffectiveServicePrice(service);
     if (effective !== null && effective > 0) {
-      return `${effective} ${shop.currency}`;
+      return formatCurrencyAmount(effective);
     }
     return shop.pendingPriceText;
   }
@@ -320,10 +331,10 @@
     });
 
     if (unknownCount === 0) {
-      return `${knownSum} ${shop.currency}`;
+      return formatCurrencyAmount(knownSum);
     }
     if (knownSum > 0) {
-      return `${knownSum} ${shop.currency} + Belirlenecek`;
+      return `${formatCurrencyAmount(knownSum)} + Belirlenecek`;
     }
     return shop.pendingPriceText;
   }

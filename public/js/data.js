@@ -44,7 +44,7 @@
       name: "Klasik Saç Kesimi",
       desc: "Kafa ve yüz yapınıza uygun geleneksel makas-makine kesimi, yıkama ve doğal şekillendirme.",
       duration: 30,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 300)
+      price: 400,
     },
     {
       id: "modern-anatomik-fade",
@@ -52,7 +52,7 @@
       name: "Modern & Anatomik Fade Kesim",
       desc: "Skin, taper veya drop fade geçişleriyle keskin hatlı, yüz oranlarına özel modern kesim.",
       duration: 40,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 400)
+      price: 600,
     },
     {
       id: "ozel-makas-tasarim",
@@ -60,7 +60,7 @@
       name: "Özel Makas Tasarım Kesim",
       desc: "Orta ve uzun saçlar için tamamen makasla katmanlandırma, doku açma ve kişisel stil danışmanlığı.",
       duration: 45,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 450)
+      price: 600,
     },
     {
       id: "cocuk-genc-sac-kesimi",
@@ -68,7 +68,7 @@
       name: "Çocuk & Genç Saç Kesimi",
       desc: "Çocuk ve genç misafirlerimiz için konforlu, özenli ve hızlı saç kesim deneyimi.",
       duration: 30,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 250)
+      price: 400,
     },
     {
       id: "sac-yikama-tonik-fon",
@@ -76,7 +76,7 @@
       name: "Saç Yıkama, Tonik Masajı & Fön",
       desc: "Canlandırıcı saç derisi masajı, mentollü tonik uygulaması ve gün boyu kalıcı fön şekillendirme.",
       duration: 20,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 150)
+      price: 200,
     },
 
     // --- Sakal & Ustura (sakal) ---

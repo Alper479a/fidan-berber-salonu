@@ -86,7 +86,7 @@
       name: "Sakal Kesimi & Hat Belirleme",
       desc: "Çene hattını belirginleştiren simetrik kısaltma, makas düzeltmesi ve jilet ile keskin kontür.",
       duration: 20,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 200)
+      price: 200,
     },
     {
       id: "sicak-havlulu-ustura",
@@ -94,7 +94,7 @@
       name: "Geleneksel Sıcak Havlulu Ustura Tıraşı",
       desc: "Esanslı sıcak havlu kompresi, yoğun köpük, tek kullanımlık jilet ile tahrişsiz ustura ve soğuk havlu kapanışı.",
       duration: 30,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 300)
+      price: 400,
     },
     {
       id: "sac-sakal-komple",
@@ -102,7 +102,7 @@
       name: "Saç + Sakal Komple Tasarım",
       desc: "Saç kesimi, sakal şekillendirme, sıcak havlu, yıkama ve bakım ürünleriyle eksiksiz ikili bakım.",
       duration: 50,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 550)
+      price: 600,
     },
     {
       id: "ense-favori-biyik",
@@ -110,7 +110,7 @@
       name: "Ense, Favori & Bıyık Düzeltme",
       desc: "İki kesim arasında görünümünü tazelemek isteyenler için hızlı ense, favori ve bıyık toparlama.",
       duration: 15,
-      price: null, // Fiyat belirlendiğinde null yerine sayı yazınız (Örn: 120)
+      price: 300,
     },
 
     // --- Cilt Bakımı & Ekstra (bakim) ---

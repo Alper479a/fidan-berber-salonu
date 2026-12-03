@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici &amp; Usta Paneli | Fidan Berber Salonu</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0D10">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&subset=latin-ext&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .admin-main {
+      padding: 36px 0 72px;
+      min-height: calc(100vh - var(--navbar-height));
+    }
+
+    .admin-login-wrap {
+      max-width: 440px;
+      margin: 48px auto;
+      padding: 32px 28px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .admin-login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .admin-login-header img {
+      margin: 0 auto 12px;
+    }
+
+    .admin-pin-hint {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(201, 162, 77, 0.08);
+      border: 1px solid var(--gold-border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .admin-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-medium);
+      background: rgba(26, 31, 40, 0.85);
+      color: var(--text-secondary);
+    }
+
+    .admin-source-badge.is-api {
+      border-color: rgba(46, 204, 113, 0.45);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .admin-source-badge.is-local {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold-hover);
+    }
+
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .admin-kpi-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-medium);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-kpi-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .admin-kpi-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .admin-kpi-value.gold { color: var(--gold-hover); }
+    .admin-kpi-value.green { color: var(--success); }
+    .admin-kpi-value.blue { color: #5DADE2; }
+    .admin-kpi-value.red { color: var(--danger); }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .admin-filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .admin-filter-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .admin-input-sm {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 13, 16, 0.85);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .admin-input-sm:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .admin-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 13, 16, 0.65);
+      border: 1px solid var(--border-medium);
+      font-size: 0.86rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      transition: all var(--transition-fast);
+    }
+
+    .admin-tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--gold-border);
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-hover) 0%, var(--gold) 100%);
+      color: var(--bg-primary);
+      border-color: var(--gold);
+    }
+
+    .admin-panel {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .admin-table-wrap {
+      overflow-x: auto;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+      font-size: 0.9rem;
+    }
+
+    .admin-table th {
+      text-align: left;
+      padding: 12px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    .admin-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .admin-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.confirmed {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(46, 204, 113, 0.35);
+    }
+
+    .status-pill.completed {
+      background: rgba(52, 152, 219, 0.16);
+      color: #5DADE2;
+      border: 1px solid rgba(93, 173, 226, 0.38);
+    }
+
+    .status-pill.cancelled {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(231, 76, 60, 0.35);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-xs {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .btn-success-soft {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(46, 204, 113, 0.4);
+    }
+
+    .btn-success-soft:hover {
+      background: var(--success);
+      color: var(--bg-primary);
+    }
+
+    .phone-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phone-tel-link {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .phone-tel-link:hover {
+      color: var(--gold-hover);
+      text-decoration: underline;
+    }
+
+    .phone-wa-link {
+      font-size: 0.76rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .phone-wa-link:hover {
+      text-decoration: underline;
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .block-form-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 13, 16, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .blocked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .blocked-item-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 13, 16, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 13, 16, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pricing-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pricing-input {
+      width: 98px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      color: var(--gold-hover);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pricing-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .code-export-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #08090C;
+      border: 1px solid var(--gold-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 992px) {
+      .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .blocks-grid {
+        grid-template-columns: 1fr;
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .admin-kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .admin-panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Üst Menü -->
+  <header class="navbar scrolled">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/img/logo-mark.svg" alt="Fidan Berber Salonu Amblemi" class="nav-logo" width="44" height="44">
+        <div class="brand-text">
+          <span class="brand-title">FİDAN</span>
+          <span class="brand-subtitle">YÖNETİCİ PANELİ</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <span id="admin-source-badge" class="admin-source-badge hidden"></span>
+        <a href="index.html" class="btn btn-outline btn-sm">Ana Siteye Dön</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-ghost btn-sm hidden">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- PIN Giriş Ekranı -->
+      <section id="admin-login-section" class="admin-login-wrap">
+        <div class="admin-login-header">
+          <img src="assets/img/logo-mark.svg" alt="Fidan Amblem" width="54" height="54">
+          <span class="modal-eyebrow">USTA &amp; SALON YÖNETİMİ</span>
+          <h1 class="modal-title" style="font-size: 1.6rem;">Yönetici Girişi</h1>
+          <p class="modal-desc" style="margin-bottom: 0; margin-top: 6px;">
+            Randevuları, mola saatlerini ve fiyat önizlemelerini yönetmek için PIN kodunuzu giriniz.
+          </p>
+        </div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group">
+            <label for="admin-pin-input" class="form-label">Yönetici PIN Kodu</label>
+            <input
+              type="password"
+              id="admin-pin-input"
+              class="form-input"
+              placeholder="PIN kodunu giriniz"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+          <div id="admin-login-error" class="hidden" style="color: var(--danger); font-size: 0.86rem; margin-bottom: 12px;"></div>
+          <button type="submit" id="admin-login-btn" class="btn btn-primary btn-block">Giriş Yap</button>
+        </form>
+
+        <div class="admin-pin-hint">
+          <strong>Not:</strong> Varsayılan geliştirici / test PIN kodu <code>1453</code> olarak tanımlıdır.
+          Cloudflare Pages canlı ortamında <code>ADMIN_PIN</code> ortam değişkeni ile dilediğiniz zaman değiştirebilirsiniz.
+        </div>
+      </section>
+
+      <!-- Ana Yönetim Ekranı -->
+      <section id="admin-dashboard-section" class="hidden">
+        <!-- Üst Özet Kartları -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Toplam Randevu</span>
+            <div id="kpi-total" class="admin-kpi-value gold">0</div>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Onaylı Bekleyen</span>
+            <div id="kpi-confirmed" class="admin-kpi-value green">0</div>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Tamamlanan</span>
+            <div id="kpi-completed" class="admin-kpi-value blue">0</div>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">İptal Edilen</span>
+            <div id="kpi-cancelled" class="admin-kpi-value red">0</div>
+          </div>
+        </div>
+
+        <!-- Filtre Çubuğu -->
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <div class="admin-filter-field">
+              <label for="admin-date-filter">Tarih Seçimi</label>
+              <input type="date" id="admin-date-filter" class="admin-input-sm">
+            </div>
+
+            <label class="admin-checkbox-label">
+              <input type="checkbox" id="admin-all-dates-toggle">
+              <span>Tüm Tarihleri Göster</span>
+            </label>
+
+            <div class="admin-filter-field">
+              <label for="admin-barber-filter">Usta Filtresi</label>
+              <select id="admin-barber-filter" class="admin-input-sm">
+                <option value="">Tüm Ustalar</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="admin-refresh-btn" class="btn btn-outline btn-sm">Yenile</button>
+        </div>
+
+        <!-- Panel Sekmeleri -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="appointments">Randevu Listesi</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="blocks">Saat Kapatma &amp; Mola</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="pricing">Hızlı Fiyat Tarifesi Önizleme</button>
+        </div>
+
+        <!-- Sekme 1: Randevular -->
+        <div id="tab-appointments" class="admin-panel">
+          <div id="admin-appointments-container" class="admin-table-wrap"></div>
+        </div>
+
+        <!-- Sekme 2: Saat Kapatma / Mola -->
+        <div id="tab-blocks" class="admin-panel hidden">
+          <div class="blocks-grid">
+            <form id="block-slot-form" class="block-form-card">
+              <h2 class="panel-title" style="font-size: 1.18rem; margin-bottom: 6px;">Saat Dilimi Kapat</h2>
+              <p class="panel-desc" style="font-size: 0.84rem; margin-bottom: 16px;">
+                Öğle molası, izin veya özel durumlar için seçili saat aralığını online randevuya kapatın.
+              </p>
+
+              <div class="form-group">
+                <label for="block-barber-select" class="form-label">Usta</label>
+                <select id="block-barber-select" class="form-input" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="block-date-input" class="form-label">Tarih</label>
+                <input type="date" id="block-date-input" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="block-time-select" class="form-label">Saat</label>
+                <select id="block-time-select" class="form-input" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="block-reason-input" class="form-label">Sebep <span class="optional-mark">(İsteğe Bağlı)</span></label>
+                <input type="text" id="block-reason-input" class="form-input" placeholder="Örn: Öğle Molası / Özel İş">
+              </div>
+
+              <button type="submit" id="block-submit-btn" class="btn btn-primary btn-block">Saati Kapat</button>
+            </form>
+
+            <div>
+              <h2 class="panel-title" style="font-size: 1.18rem; margin-bottom: 12px;">Kapatılan Saatler</h2>
+              <div id="admin-blocks-list" class="blocked-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sekme 3: Hızlı Fiyat Tarifesi Önizlemesi -->
+        <div id="tab-pricing" class="admin-panel hidden">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <h2 class="panel-title" style="font-size: 1.24rem;">Hızlı Fiyat Tarifesi Düzenleme &amp; Önizleme</h2>
+              <p class="panel-desc" style="font-size: 0.88rem;">
+                Fiyatları aşağıya yazıp tarayıcıda canlı önizleyebilir veya tek tıkla <code>data.js</code> formatında kopyalayabilirsiniz.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" id="pricing-save-preview-btn" class="btn btn-primary btn-sm">Tarayıcıda Önizlemeyi Kaydet</button>
+              <button type="button" id="pricing-copy-code-btn" class="btn btn-outline btn-sm">data.js Formatında Kopyala</button>
+              <button type="button" id="pricing-reset-btn" class="btn btn-ghost btn-sm">Önizlemeyi Sıfırla</button>
+            </div>
+          </div>
+
+          <div id="admin-pricing-grid" class="pricing-grid"></div>
+
+          <div>
+            <span class="summary-label" style="display: block; margin-bottom: 8px;">Oluşturulan data.js Fiyat Çıktısı</span>
+            <pre id="pricing-code-preview" class="code-export-box"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function (global, doc) {
+      "use strict";
+
+      const DATA = global.FIDAN_DATA;
+      const API = global.FidanAPI;
+      const SESSION_PIN_KEY = "fidan_admin_pin_v1";
+
+      const adminState = {
+        pin: "",
+        activeTab: "appointments",
+        appointments: [],
+        blockedSlots: [],
+      };
+
+      const el = {
+        loginSection: doc.getElementById("admin-login-section"),
+        dashboardSection: doc.getElementById("admin-dashboard-section"),
+        loginForm: doc.getElementById("admin-login-form"),
+        pinInput: doc.getElementById("admin-pin-input"),
+        loginBtn: doc.getElementById("admin-login-btn"),
+        loginError: doc.getElementById("admin-login-error"),
+        logoutBtn: doc.getElementById("admin-logout-btn"),
+        sourceBadge: doc.getElementById("admin-source-badge"),
+
+        kpiTotal: doc.getElementById("kpi-total"),
+        kpiConfirmed: doc.getElementById("kpi-confirmed"),
+        kpiCompleted: doc.getElementById("kpi-completed"),
+        kpiCancelled: doc.getElementById("kpi-cancelled"),
+
+        dateFilter: doc.getElementById("admin-date-filter"),
+        allDatesToggle: doc.getElementById("admin-all-dates-toggle"),
+        barberFilter: doc.getElementById("admin-barber-filter"),
+        refreshBtn: doc.getElementById("admin-refresh-btn"),
+
+        appointmentsContainer: doc.getElementById("admin-appointments-container"),
+        blocksList: doc.getElementById("admin-blocks-list"),
+        blockForm: doc.getElementById("block-slot-form"),
+        blockBarberSelect: doc.getElementById("block-barber-select"),
+        blockDateInput: doc.getElementById("block-date-input"),
+        blockTimeSelect: doc.getElementById("block-time-select"),
+        blockReasonInput: doc.getElementById("block-reason-input"),
+        blockSubmitBtn: doc.getElementById("block-submit-btn"),
+
+        pricingGrid: doc.getElementById("admin-pricing-grid"),
+        pricingSaveBtn: doc.getElementById("pricing-save-preview-btn"),
+        pricingCopyBtn: doc.getElementById("pricing-copy-code-btn"),
+        pricingResetBtn: doc.getElementById("pricing-reset-btn"),
+        pricingCodePreview: doc.getElementById("pricing-code-preview"),
+        toastContainer: doc.getElementById("toast-container"),
+      };
+
+      function escapeHtml(val) {
+        return String(val === undefined || val === null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, type = "info") {
+        const toast = doc.createElement("div");
+        toast.className = `toast toast-${type}`;
+        toast.textContent = msg;
+        el.toastContainer.appendChild(toast);
+        while (el.toastContainer.children.length > 3) {
+          el.toastContainer.firstElementChild.remove();
+        }
+        setTimeout(() => toast.remove(), 3400);
+      }
+
+      function getBarberName(barberId) {
+        const found = DATA.barbers.find((b) => b.id === barberId);
+        return found ? found.name : barberId;
+      }
+
+      function updateSourceBadge(source) {
+        el.sourceBadge.classList.remove("hidden", "is-api", "is-local");
+        if (source === "api") {
+          el.sourceBadge.classList.add("is-api");
+          el.sourceBadge.textContent = "Cloudflare D1 Aktif";
+        } else {
+          el.sourceBadge.classList.add("is-local");
+          el.sourceBadge.textContent = "Yerel Depolama Modu";
+        }
+      }
+
+      function populateControls() {
+        const today = API.getIstanbulTodayDate();
+        el.dateFilter.value = today;
+        el.blockDateInput.value = today;
+
+        // Usta filtre ve saat kapatma selectleri
+        DATA.barbers.forEach((b) => {
+          const opt1 = doc.createElement("option");
+          opt1.value = b.id;
+          opt1.textContent = b.name;
+          el.barberFilter.appendChild(opt1);
+
+          const opt2 = doc.createElement("option");
+          opt2.value = b.id;
+          opt2.textContent = b.name;
+          el.blockBarberSelect.appendChild(opt2);
+        });
+
+        // Saat seçenekleri (09:00 - 20:30)
+        const [oh, om] = DATA.shop.openHour.split(":").map(Number);
+        const [ch, cm] = DATA.shop.closeHour.split(":").map(Number);
+        const startMin = oh * 60 + om;
+        const endMin = ch * 60 + cm;
+        const interval = DATA.shop.slotIntervalMinutes || 30;
+
+        for (let m = startMin; m < endMin; m += interval) {
+          const hh = String(Math.floor(m / 60)).padStart(2, "0");
+          const mm = String(m % 60).padStart(2, "0");
+          const t = `${hh}:${mm}`;
+          const opt = doc.createElement("option");
+          opt.value = t;
+          opt.textContent = t;
+          el.blockTimeSelect.appendChild(opt);
+        }
+      }
+
+      function updateKpis() {
+        const list = adminState.appointments || [];
+        let confirmed = 0;
+        let completed = 0;
+        let cancelled = 0;
+
+        list.forEach((a) => {
+          if (a.status === "completed") completed += 1;
+          else if (a.status === "cancelled") cancelled += 1;
+          else confirmed += 1;
+        });
+
+        el.kpiTotal.textContent = String(list.length);
+        el.kpiConfirmed.textContent = String(confirmed);
+        el.kpiCompleted.textContent = String(completed);
+        el.kpiCancelled.textContent = String(cancelled);
+      }
+
+      function getStatusLabel(status) {
+        if (status === "completed") return "Tamamlandı";
+        if (status === "cancelled") return "İptal Edildi";
+        return "Onaylı";
+      }
+
+      function renderAppointmentsTable() {
+        const list = adminState.appointments || [];
+        if (list.length === 0) {
+          el.appointmentsContainer.innerHTML =
+            `<p style="color: var(--text-secondary); padding: 14px 0;">Seçili filtre için randevu bulunamadı.</p>`;
+          return;
+        }
+
+        const rowsHtml = list
+          .map((appt) => {
+            const servicesText = (appt.services || []).map((s) => s.name).join(", ");
+            const phoneDisplay = API.formatPhoneDisplay(appt.customer_phone);
+            const waPhone = appt.customer_phone ? `90${appt.customer_phone}` : "";
+            const waMsg = encodeURIComponent(
+              `Merhaba ${appt.customer_name}, ${DATA.shop.name} (${appt.appointment_date} ${appt.appointment_time}) randevunuz hakkında bilgi vermek istiyoruz. Takip Kodunuz: ${appt.tracking_code}`
+            );
+
+            return `
+              <tr>
+                <td>
+                  <strong style="color: var(--gold-hover); font-size: 1rem;">${escapeHtml(appt.appointment_time)}</strong>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(appt.appointment_date)}</div>
+                </td>
+                <td>
+                  <code style="color: var(--text-primary); font-weight: 700;">${escapeHtml(appt.tracking_code)}</code>
+                </td>
+                <td>
+                  <strong style="color: var(--text-primary);">${escapeHtml(appt.customer_name)}</strong>
+                  ${appt.notes ? `<div style="font-size: 0.78rem; color: var(--gold); margin-top: 4px;">Not: ${escapeHtml(appt.notes)}</div>` : ""}
+                </td>
+                <td>
+                  <div class="phone-links">
+                    <a href="tel:0${escapeHtml(appt.customer_phone)}" class="phone-tel-link">${escapeHtml(phoneDisplay)}</a>
+                    ${
+                      waPhone
+                        ? `<a href="https://wa.me/${escapeHtml(waPhone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="phone-wa-link">WhatsApp Mesaj</a>`
+                        : ""
+                    }
+                  </div>
+                </td>
+                <td style="color: var(--text-primary);">${escapeHtml(appt.barber_name)}</td>
+                <td>
+                  <div style="color: var(--text-primary);">${escapeHtml(servicesText)}</div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
+                    ${Number(appt.total_duration)} dk • ${escapeHtml(appt.total_price_text)}
+                  </div>
+                </td>
+                <td>
+                  <span class="status-pill ${escapeHtml(appt.status)}">${escapeHtml(getStatusLabel(appt.status))}</span>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    ${
+                      appt.status !== "completed"
+                        ? `<button type="button" class="btn btn-xs btn-success-soft" data-action="status" data-id="${escapeHtml(appt.id)}" data-status="completed">Tamamlandı</button>`
+                        : ""
+                    }
+                    ${
+                      appt.status !== "cancelled"
+                        ? `<button type="button" class="btn btn-xs btn-danger" data-action="status" data-id="${escapeHtml(appt.id)}" data-status="cancelled">İptal Et</button>`
+                        : `<button type="button" class="btn btn-xs btn-outline" data-action="status" data-id="${escapeHtml(appt.id)}" data-status="confirmed">Onayla</button>`
+                    }
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        el.appointmentsContainer.innerHTML = `
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Saat / Tarih</th>
+                <th>Takip Kodu</th>
+                <th>Müşteri</th>
+                <th>Telefon</th>
+                <th>Usta</th>
+                <th>Hizmetler &amp; Süre</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      function renderBlockedSlotsList() {
+        const list = adminState.blockedSlots || [];
+        if (list.length === 0) {
+          el.blocksList.innerHTML =
+            `<p style="color: var(--text-secondary); font-size: 0.9rem;">Seçili filtre için kapatılmış saat dilimi bulunmuyor.</p>`;
+          return;
+        }
+
+        el.blocksList.innerHTML = list
+          .map((blk) => {
+            return `
+              <div class="blocked-item-card">
+                <div>
+                  <div style="font-weight: 700; color: var(--text-primary);">
+                    ${escapeHtml(getBarberName(blk.barber_id))} • <span style="color: var(--gold-hover);">${escapeHtml(blk.blocked_time)}</span>
+                  </div>
+                  <div style="font-size: 0.82rem; color: var(--text-secondary);">
+                    ${escapeHtml(blk.blocked_date)}${blk.reason ? ` — ${escapeHtml(blk.reason)}` : ""}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-xs"
+                  data-action="unblock"
+                  data-id="${escapeHtml(blk.id || "")}"
+                  data-barber="${escapeHtml(blk.barber_id)}"
+                  data-date="${escapeHtml(blk.blocked_date)}"
+                  data-time="${escapeHtml(blk.blocked_time)}"
+                >
+                  Randevuya Aç
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      async function loadDashboardData() {
+        const showAll = el.allDatesToggle.checked;
+        const dateVal = showAll ? "" : el.dateFilter.value;
+        const barberVal = el.barberFilter.value;
+
+        el.dateFilter.disabled = showAll;
+
+        const res = await API.adminGetData(adminState.pin, {
+          date: dateVal,
+          barberId: barberVal,
+          all: showAll,
+        });
+
+        if (!res || !res.ok) {
+          if (res && res.status === 401) {
+            handleLogout(res.error || "Oturum geçersiz. Lütfen PIN kodunu tekrar giriniz.");
+            return false;
+          }
+          showToast((res && res.error) || "Veriler yüklenemedi.", "error");
+          return false;
+        }
+
+        updateSourceBadge(res.source);
+        adminState.appointments = res.appointments || [];
+        adminState.blockedSlots = res.blockedSlots || [];
+        updateKpis();
+        renderAppointmentsTable();
+        renderBlockedSlotsList();
+        return true;
+      }
+
+      function handleLogout(errorMessage = "") {
+        adminState.pin = "";
+        try {
+          global.sessionStorage.removeItem(SESSION_PIN_KEY);
+        } catch {
+          // yoksay
+        }
+        el.dashboardSection.classList.add("hidden");
+        el.logoutBtn.classList.add("hidden");
+        el.sourceBadge.classList.add("hidden");
+        el.loginSection.classList.remove("hidden");
+        el.pinInput.value = "";
+        if (errorMessage) {
+          el.loginError.textContent = errorMessage;
+          el.loginError.classList.remove("hidden");
+        } else {
+          el.loginError.classList.add("hidden");
+        }
+      }
+
+      async function attemptLogin(pin) {
+        adminState.pin = String(pin || "").trim();
+        if (!adminState.pin) {
+          el.loginError.textContent = "Lütfen PIN kodunu giriniz.";
+          el.loginError.classList.remove("hidden");
+          return;
+        }
+
+        el.loginBtn.disabled = true;
+        el.loginBtn.textContent = "Doğrulanıyor...";
+        el.loginError.classList.add("hidden");
+
+        try {
+          const ok = await loadDashboardData();
+          if (ok) {
+            try {
+              global.sessionStorage.setItem(SESSION_PIN_KEY, adminState.pin);
+            } catch {
+              // yoksay
+            }
+            el.loginSection.classList.add("hidden");
+            el.dashboardSection.classList.remove("hidden");
+            el.logoutBtn.classList.remove("hidden");
+          }
+        } finally {
+          el.loginBtn.disabled = false;
+          el.loginBtn.textContent = "Giriş Yap";
+        }
+      }
+
+      // =====================================================================
+      // Hızlı Fiyat Tarifesi Düzenleme & data.js Çıktı Aracı
+      // =====================================================================
+
+      function collectPricingInputsMap() {
+        const map = {};
+        el.pricingGrid.querySelectorAll("input[data-service-id]").forEach((inp) => {
+          const id = inp.getAttribute("data-service-id");
+          const raw = inp.value.trim();
+          const num = Number(raw);
+          map[id] = raw !== "" && Number.isFinite(num) && num > 0 ? Math.round(num) : null;
+        });
+        return map;
+      }
+
+      function updatePricingCodePreview() {
+        const map = collectPricingInputsMap();
+        const lines = DATA.services.map((srv) => {
+          const priceVal = map[srv.id] !== undefined ? map[srv.id] : null;
+          return [
+            "    {",
+            `      id: ${JSON.stringify(srv.id)},`,
+            `      category: ${JSON.stringify(srv.category)},`,
+            `      name: ${JSON.stringify(srv.name)},`,
+            `      desc: ${JSON.stringify(srv.desc)},`,
+            `      duration: ${Number(srv.duration)},`,
+            `      price: ${priceVal === null ? "null" : priceVal},`,
+            "    },",
+          ].join("\n");
+        });
+        el.pricingCodePreview.textContent = `const services = [\n${lines.join("\n")}\n];`;
+      }
+
+      function renderPricingEditor() {
+        el.pricingGrid.innerHTML = DATA.services
+          .map((srv) => {
+            const currentVal = DATA.getEffectiveServicePrice(srv);
+            return `
+              <div class="pricing-row">
+                <div>
+                  <div style="font-weight: 600; color: var(--text-primary); font-size: 0.92rem;">${escapeHtml(srv.name)}</div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(srv.category.toUpperCase())} • ${Number(srv.duration)} dk</div>
+                </div>
+                <div class="pricing-input-wrap">
+                  <input
+                    type="number"
+                    min="0"
+                    step="10"
+                    class="pricing-input"
+                    data-service-id="${escapeHtml(srv.id)}"
+                    value="${currentVal !== null ? escapeHtml(currentVal) : ""}"
+                    placeholder="Belirlenecek"
+                  >
+                  <span style="color: var(--gold); font-weight: 700;">₺</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        updatePricingCodePreview();
+      }
+
+      function switchTab(tabName) {
+        adminState.activeTab = tabName;
+        doc.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-admin-tab") === tabName);
+        });
+        ["appointments", "blocks", "pricing"].forEach((name) => {
+          const panel = doc.getElementById(`tab-${name}`);
+          if (panel) panel.classList.toggle("hidden", name !== tabName);
+        });
+      }
+
+      function bindEvents() {
+        el.loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          attemptLogin(el.pinInput.value);
+        });
+
+        el.logoutBtn.addEventListener("click", () => handleLogout());
+
+        el.dateFilter.addEventListener("change", loadDashboardData);
+        el.allDatesToggle.addEventListener("change", loadDashboardData);
+        el.barberFilter.addEventListener("change", loadDashboardData);
+        el.refreshBtn.addEventListener("click", loadDashboardData);
+
+        doc.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.getAttribute("data-admin-tab")));
+        });
+
+        // Randevu durum güncelleme butonları
+        el.appointmentsContainer.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-action='status']");
+          if (!btn) return;
+          const id = Number(btn.getAttribute("data-id"));
+          const status = btn.getAttribute("data-status");
+
+          btn.disabled = true;
+          const res = await API.adminUpdateStatus(adminState.pin, { id, status });
+          if (res && res.ok) {
+            showToast(res.message || "Durum güncellendi.", "success");
+            await loadDashboardData();
+          } else {
+            showToast((res && res.error) || "Durum güncellenemedi.", "error");
+            btn.disabled = false;
+          }
+        });
+
+        // Saat kapatma formu
+        el.blockForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          el.blockSubmitBtn.disabled = true;
+          el.blockSubmitBtn.textContent = "Kapatılıyor...";
+          try {
+            const res = await API.adminToggleBlock(adminState.pin, {
+              action: "block",
+              barber_id: el.blockBarberSelect.value,
+              blocked_date: el.blockDateInput.value,
+              blocked_time: el.blockTimeSelect.value,
+              reason: el.blockReasonInput.value.trim(),
+            });
+            if (res && res.ok) {
+              showToast(res.message || "Saat dilimi kapatıldı.", "success");
+              el.blockReasonInput.value = "";
+              await loadDashboardData();
+            } else {
+              showToast((res && res.error) || "Saat kapatılamadı.", "error");
+            }
+          } finally {
+            el.blockSubmitBtn.disabled = false;
+            el.blockSubmitBtn.textContent = "Saati Kapat";
+          }
+        });
+
+        // Kapatılan saati geri açma
+        el.blocksList.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-action='unblock']");
+          if (!btn) return;
+          btn.disabled = true;
+          const idAttr = btn.getAttribute("data-id");
+          const payload = {
+            action: "unblock",
+            id: idAttr ? Number(idAttr) : undefined,
+            barber_id: btn.getAttribute("data-barber"),
+            blocked_date: btn.getAttribute("data-date"),
+            blocked_time: btn.getAttribute("data-time"),
+          };
+          const res = await API.adminToggleBlock(adminState.pin, payload);
+          if (res && res.ok) {
+            showToast(res.message || "Saat tekrar açıldı.", "success");
+            await loadDashboardData();
+          } else {
+            showToast((res && res.error) || "Saat açılamadı.", "error");
+            btn.disabled = false;
+          }
+        });
+
+        // Hızlı fiyat tarifesi önizleme olayları
+        el.pricingGrid.addEventListener("input", updatePricingCodePreview);
+
+        el.pricingSaveBtn.addEventListener("click", () => {
+          const map = collectPricingInputsMap();
+          DATA.savePriceOverrides(map);
+          updatePricingCodePreview();
+          showToast("Fiyat önizlemesi bu tarayıcıya kaydedildi. Ana sayfada hemen görebilirsiniz.", "success");
+        });
+
+        el.pricingResetBtn.addEventListener("click", () => {
+          DATA.clearPriceOverrides();
+          renderPricingEditor();
+          showToast("Tarayıcı fiyat önizlemesi sıfırlandı.", "info");
+        });
+
+        el.pricingCopyBtn.addEventListener("click", async () => {
+          updatePricingCodePreview();
+          const text = el.pricingCodePreview.textContent;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              showToast("data.js formatındaki fiyat listesi panoya kopyalandı!", "success");
+              return;
+            }
+          } catch {
+            // Fallback kopyalama
+          }
+          const ta = doc.createElement("textarea");
+          ta.value = text;
+          doc.body.appendChild(ta);
+          ta.select();
+          doc.execCommand("copy");
+          ta.remove();
+          showToast("data.js formatındaki fiyat listesi panoya kopyalandı!", "success");
+        });
+      }
+
+      function init() {
+        populateControls();
+        renderPricingEditor();
+        bindEvents();
+
+        try {
+          const savedPin = global.sessionStorage.getItem(SESSION_PIN_KEY);
+          if (savedPin) {
+            attemptLogin(savedPin);
+          }
+        } catch {
+          // yoksay
+        }
+      }
+
+      if (doc.readyState === "loading") {
+        doc.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })(window, document);
+  </script>
+</body>
+</html>

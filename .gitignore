@@ -1,0 +1,13 @@
+# Cloudflare & Wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Bağımlılıklar
+node_modules/
+
+# İşletim Sistemi & Editör
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log

@@ -1,0 +1,46 @@
+# ==============================================================================
+# Fidan Berber Salonu - Cloudflare Pages & D1 Yapılandırması
+# ==============================================================================
+# Bu dosya Cloudflare Pages Functions ve Cloudflare D1 (SQLite) veritabanı
+# bağlantısını tanımlar. Cloudflare Free planı ile günlük 100.000 istek ve
+# 5 GB D1 veritabanı alanı tamamen ÜCRETSİZDİR.
+# ==============================================================================
+
+name = "fidan-berber-salonu"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"
+
+# ------------------------------------------------------------------------------
+# Cloudflare D1 Veritabanı Bağlantısı
+# ------------------------------------------------------------------------------
+# 1. Terminalde şu komutu çalıştırarak D1 veritabanını oluşturun:
+#      npx wrangler d1 create fidan-berber-db
+# 2. Komut çıktısında verilen `database_id` (UUID) değerini kopyalayıp
+#    aşağıdaki `BURAYA_D1_DATABASE_ID_GELECEK` alanına yapıştırın.
+# 3. Tabloları ve indeksleri oluşturmak için şu komutu çalıştırın:
+#      npx wrangler d1 execute fidan-berber-db --remote --file=./schema.sql
+#    (Yerel geliştirme testi için `--remote` yerine `--local` kullanabilirsiniz.)
+# ------------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "fidan-berber-db"
+database_id = "BURAYA_D1_DATABASE_ID_GELECEK"
+
+# ------------------------------------------------------------------------------
+# Ortam Değişkenleri (Varsayılan Ayar Notları)
+# ------------------------------------------------------------------------------
+# ÖNEMLİ GÜVENLİK NOTU:
+# Yönetici PIN kodunu (`ADMIN_PIN`) herkese açık Git depolarına (wrangler.toml)
+# doğrudan yazmanız önerilmez. Üretim (Production) ortamı için PIN değerini
+# Cloudflare Dashboard -> Pages -> Settings -> Environment Variables bölümünden
+# veya aşağıdaki komutla gizli değişken (Secret) olarak tanımlayın:
+#   npx wrangler pages secret put ADMIN_PIN --project-name=fidan-berber-salonu
+#
+# Eğer `ADMIN_PIN` ortam değişkeni tanımlanmazsa `functions/api/admin.js`
+# varsayılan olarak "1453" PIN kodunu kullanır.
+# ------------------------------------------------------------------------------
+[vars]
+# İsteğe bağlı: CORS güvenliğini yalnızca kendi alan adınızla sınırlamak için
+# aşağıyı açıp alan adınızı yazabilirsiniz (boş/yorumlu iken "*" kullanılır).
+# ALLOWED_ORIGIN = "https://fidan-berber-salonu.pages.dev"
+APP_TIMEZONE = "Europe/Istanbul"

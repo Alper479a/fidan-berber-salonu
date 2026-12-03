@@ -113,7 +113,7 @@ Write-Success "Node.js surumu: $(& node -v)"
 Write-Step "Cloudflare Wrangler oturumu kontrol ediliyor..."
 
 $whoamiRes = Invoke-WranglerCapture -Arguments @("whoami")
-if ($whoamiRes.ExitCode -ne 0 -or $whoamiRes.Output -match "not authenticated|You are not logged in|OAuth") {
+if ($whoamiRes.ExitCode -ne 0 -or $whoamiRes.Output -match "not authenticated|You are not logged in") {
     Write-Host $whoamiRes.Output
     Write-Host ""
     Write-Host "[HATA] Cloudflare hesabina oturum acilmamis gorunuyor." -ForegroundColor Red

@@ -24,7 +24,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "fidan-berber-db"
-database_id = "BURAYA_D1_DATABASE_ID_GELECEK"
+database_id = "d30efc42-38b1-4223-86ce-48b1c5a9b3be"
 
 # ------------------------------------------------------------------------------
 # Ortam Değişkenleri (Varsayılan Ayar Notları)

@@ -1019,10 +1019,8 @@ button {
 
 .barbers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 26px;
-  max-width: 900px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .barber-card {
@@ -2215,6 +2213,10 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .barbers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .booking-layout {
     grid-template-columns: 1fr;
   }
@@ -2259,7 +2261,8 @@ button {
     gap: 14px;
   }
 
-  .menu-grid {
+  .menu-grid,
+  .barbers-grid {
     grid-template-columns: 1fr;
   }
 

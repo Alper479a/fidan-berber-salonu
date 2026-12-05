@@ -203,6 +203,19 @@
       endHour: "21:00",
       bio: "Modern geçişli anatomik fade kesimler, keskin sakal hatları ve güncel erkek saç-cilt bakım trendlerinde uzman.",
     },
+    {
+      id: "usta-burak",
+      name: "Burak Demir",
+      role: "Cilt Bakımı & Keratin Uzmanı",
+      experience: "Bakım & Bakım Kürleri",
+      initials: "BD",
+      specialties: ["Buharlı Cilt Bakımı", "Keratin & Saç Güçlendirme", "Doğal Beyaz Kapatma"],
+      workHours: "Pzt – Cmt • 09:30 – 21:00",
+      offDays: [0], // Pazar izinli
+      startHour: "09:30",
+      endHour: "21:00",
+      bio: "Derinlemesine buharlı erkek cilt bakımı, onarıcı keratin kürleri ve doğal görünümlü renklendirme uygulamalarında uzman.",
+    },
   ];
 
   /**

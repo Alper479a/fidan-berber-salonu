@@ -1019,8 +1019,10 @@ button {
 
 .barbers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 26px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .barber-card {

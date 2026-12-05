@@ -145,6 +145,60 @@
     }
   }
 
+  const LEGACY_BARBER_MAP = {
+    "usta-mustafa": { id: "usta-umit", name: "Ümit Fidan" },
+    "usta-emre": { id: "usta-alper", name: "Alper Fidan" },
+    "usta-kerem": { id: "usta-alper", name: "Alper Fidan" },
+  };
+
+  /**
+   * Önceki sürümden tarayıcıda kalmış eski örnek demo kayıtlarını yeni ustalara geçirir.
+   */
+  function migrateLegacyLocalBarbers() {
+    try {
+      if (!global.localStorage) return;
+
+      const appointments = readLocalArray(STORAGE_APPOINTMENTS_KEY);
+      let apptChanged = false;
+      appointments.forEach((appt) => {
+        if (!appt || typeof appt !== "object") return;
+        const mapped = LEGACY_BARBER_MAP[appt.barber_id];
+        if (mapped) {
+          appt.barber_id = mapped.id;
+          appt.barber_name = mapped.name;
+          apptChanged = true;
+        } else if (appt.tracking_code === "FDN-DM01" && appt.barber_id !== "usta-umit") {
+          appt.barber_id = "usta-umit";
+          appt.barber_name = "Ümit Fidan";
+          apptChanged = true;
+        } else if (appt.tracking_code === "FDN-DM02" && appt.barber_id !== "usta-alper") {
+          appt.barber_id = "usta-alper";
+          appt.barber_name = "Alper Fidan";
+          apptChanged = true;
+        }
+      });
+      if (apptChanged) {
+        writeLocalArray(STORAGE_APPOINTMENTS_KEY, appointments);
+      }
+
+      const blocks = readLocalArray(STORAGE_BLOCKS_KEY);
+      let blockChanged = false;
+      blocks.forEach((blk) => {
+        if (!blk || typeof blk !== "object") return;
+        const mapped = LEGACY_BARBER_MAP[blk.barber_id];
+        if (mapped) {
+          blk.barber_id = mapped.id;
+          blockChanged = true;
+        }
+      });
+      if (blockChanged) {
+        writeLocalArray(STORAGE_BLOCKS_KEY, blocks);
+      }
+    } catch {
+      // Yoksay
+    }
+  }
+
   /**
    * İlk yerel kullanımda takvimin gerçekçi görünmesi için yarınki açık iş gününe
    * 2 adet örnek dolu slot ekler (gerçek müşteri verisi içermez).
@@ -152,6 +206,8 @@
   function ensureLocalSeeded() {
     try {
       if (!global.localStorage) return;
+      migrateLegacyLocalBarbers();
+
       if (global.localStorage.getItem(STORAGE_SEEDED_KEY) === "1") return;
 
       const existing = readLocalArray(STORAGE_APPOINTMENTS_KEY);
@@ -174,8 +230,8 @@
           tracking_code: "FDN-DM01",
           customer_name: "Örnek Kayıt 1",
           customer_phone: "5550000001",
-          barber_id: "usta-mustafa",
-          barber_name: "Mustafa Fidan",
+          barber_id: "usta-umit",
+          barber_name: "Ümit Fidan",
           services: [
             { id: "klasik-sac-kesimi", name: "Klasik Saç Kesimi", duration: 30, priceText: "400 ₺" },
           ],
@@ -195,8 +251,8 @@
           tracking_code: "FDN-DM02",
           customer_name: "Örnek Kayıt 2",
           customer_phone: "5550000002",
-          barber_id: "usta-emre",
-          barber_name: "Emre Kaya",
+          barber_id: "usta-alper",
+          barber_name: "Alper Fidan",
           services: [
             { id: "sac-sakal-komple", name: "Saç + Sakal Komple Tasarım", duration: 50, priceText: "600 ₺" },
           ],

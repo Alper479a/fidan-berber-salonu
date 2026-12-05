@@ -176,43 +176,30 @@
 
   const barbers = [
     {
-      id: "usta-mustafa",
-      name: "Mustafa Fidan",
+      id: "usta-umit",
+      name: "Ümit Fidan",
       role: "Kurucu & Baş Usta",
-      experience: "18 Yıl Deneyim",
-      initials: "MF",
-      specialties: ["Anatomik Makas Kesim", "Geleneksel Ustura", "Damat Tıraşı"],
+      experience: "Kurucu & Baş Usta",
+      initials: "ÜF",
+      specialties: ["Anatomik Makas Kesim", "Geleneksel Sıcak Havlu & Ustura", "Özel Damat Tıraşı"],
       workHours: "Pzt – Cmt • 09:00 – 21:00",
       offDays: [0], // Pazar izinli
       startHour: "09:00",
       endHour: "21:00",
-      bio: "18 yıllık meslek tecrübesiyle klasik berber zanaatını modern yüz analiziyle birleştiriyor.",
+      bio: "Yılların meslek tecrübesiyle geleneksel berber zanaatını yüz hatlarına özel kesim ve kusursuz ustura ustalığıyla buluşturuyor.",
     },
     {
-      id: "usta-emre",
-      name: "Emre Kaya",
+      id: "usta-alper",
+      name: "Alper Fidan",
       role: "Modern Stil & Fade Uzmanı",
-      experience: "9 Yıl Deneyim",
-      initials: "EK",
-      specialties: ["Skin & Taper Fade", "Sakal Kontür", "Keratin Bakım"],
-      workHours: "Pzt – Cmt • 09:30 – 21:00",
+      experience: "Modern Stil & Tasarım",
+      initials: "AF",
+      specialties: ["Skin & Taper Fade", "Sakal Kontür & Tasarım", "Cilt & Keratin Bakımı"],
+      workHours: "Pzt – Cmt • 09:00 – 21:00",
       offDays: [0], // Pazar izinli
-      startHour: "09:30",
-      endHour: "21:00",
-      bio: "Modern geçişli fade kesimler, keskin sakal hatları ve genç saç trendlerinde uzman.",
-    },
-    {
-      id: "usta-kerem",
-      name: "Kerem Demir",
-      role: "Sakal & Cilt Bakım Uzmanı",
-      experience: "7 Yıl Deneyim",
-      initials: "KD",
-      specialties: ["Sıcak Havlu Ritüeli", "Buharlı Cilt Bakımı", "Klasik Kesim"],
-      workHours: "Sal – Cmt • 09:00 – 21:00",
-      offDays: [0, 1], // Pazar ve Pazartesi izinli
       startHour: "09:00",
       endHour: "21:00",
-      bio: "Geleneksel buharlı ustura tıraşı ve derinlemesine erkek cilt bakım uygulamalarında uzman.",
+      bio: "Modern geçişli anatomik fade kesimler, keskin sakal hatları ve güncel erkek saç-cilt bakım trendlerinde uzman.",
     },
   ];
 

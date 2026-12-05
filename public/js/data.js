@@ -15,8 +15,8 @@
   const shop = {
     name: "Fidan Berber Salonu",
     upperName: "FİDAN BERBER SALONU",
-    phoneDisplay: "0 (555) 123 45 67",
-    phoneRaw: "905551234567",
+    phoneDisplay: "0552 740 07 22",
+    phoneRaw: "905527400722",
     address: "2. Gündoğan Mahallesi, Ergüven Caddesi No: 66/B, Merkez / Balıkesir",
     mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=39.640619,27.911824",
     lat: 39.640619,

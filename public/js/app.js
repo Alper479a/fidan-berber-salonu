@@ -22,6 +22,7 @@
     offDays: DATA.shop.closedDays.slice(),
     startHour: DATA.shop.openHour,
     endHour: DATA.shop.closeHour,
+    saturdayEndHour: DATA.shop.saturdayCloseHour || "22:00",
     bio: "Seçtiğiniz tarih ve saatte müsait olan ilk ustamız otomatik olarak randevunuza atanır.",
   };
 
@@ -298,17 +299,34 @@
   // Canlı Dükkan Durumu & Navigasyon
   // =========================================================================
 
+  function formatHourUntil(timeStr) {
+    const hour = Number(String(timeStr || "").split(":")[0]);
+    if (hour === 22 || hour === 20 || hour === 12 || hour === 2) {
+      return `${timeStr}'ye Kadar`;
+    }
+    if (hour === 19 || hour === 10 || hour === 9) {
+      return `${timeStr}'a Kadar`;
+    }
+    if (hour === 16 || hour === 6) {
+      return `${timeStr}'ya Kadar`;
+    }
+    return `${timeStr}'e Kadar`;
+  }
+
   function updateShopStatusBadge() {
     if (!dom.shopStatusBadge) return;
     const ist = getIstanbulNow();
+    const closeHour = DATA.getCloseHourForDay
+      ? DATA.getCloseHourForDay(ist.dayOfWeek)
+      : (ist.dayOfWeek === 6 ? (DATA.shop.saturdayCloseHour || DATA.shop.closeHour) : DATA.shop.closeHour);
     const openMin = timeToMinutes(DATA.shop.openHour);
-    const closeMin = timeToMinutes(DATA.shop.closeHour);
+    const closeMin = timeToMinutes(closeHour);
     const isClosedDay = DATA.shop.closedDays.includes(ist.dayOfWeek);
 
     if (!isClosedDay && ist.totalMinutes >= openMin && ist.totalMinutes < closeMin) {
       dom.shopStatusBadge.classList.add("is-open");
       dom.shopStatusBadge.classList.remove("is-closed");
-      dom.shopStatusBadge.textContent = `Şu An Açık • ${DATA.shop.closeHour}'e Kadar`;
+      dom.shopStatusBadge.textContent = `Şu An Açık • ${formatHourUntil(closeHour)}`;
       return;
     }
 
@@ -717,10 +735,18 @@
       return false;
     }
 
+    const shopCloseHour = DATA.getCloseHourForDay
+      ? DATA.getCloseHourForDay(dayOfWeek)
+      : (dayOfWeek === 6 ? (DATA.shop.saturdayCloseHour || DATA.shop.closeHour) : DATA.shop.closeHour);
+    const barberEndHour =
+      dayOfWeek === 6
+        ? (barber.saturdayEndHour || shopCloseHour)
+        : (barber.endHour || shopCloseHour);
+
     const barberStartMin = timeToMinutes(barber.startHour || DATA.shop.openHour);
     const barberEndMin = Math.min(
-      timeToMinutes(barber.endHour || DATA.shop.closeHour),
-      timeToMinutes(DATA.shop.closeHour)
+      timeToMinutes(barberEndHour),
+      timeToMinutes(shopCloseHour)
     );
 
     const slotEndMin = slotStartMin + totalDuration;
@@ -814,8 +840,13 @@
     if (!dateStr) return;
 
     const ist = getIstanbulNow();
+    const [dateY, dateM, dateD] = dateStr.split("-").map(Number);
+    const selectedDayOfWeek = new Date(Date.UTC(dateY, dateM - 1, dateD)).getUTCDay();
+    const dayCloseHour = DATA.getCloseHourForDay
+      ? DATA.getCloseHourForDay(selectedDayOfWeek)
+      : (selectedDayOfWeek === 6 ? (DATA.shop.saturdayCloseHour || DATA.shop.closeHour) : DATA.shop.closeHour);
     const openMin = timeToMinutes(DATA.shop.openHour);
-    const closeMin = timeToMinutes(DATA.shop.closeHour);
+    const closeMin = timeToMinutes(dayCloseHour);
     const interval = DATA.shop.slotIntervalMinutes || 30;
     const totalDuration = Math.max(interval, getTotalDuration());
     const { bookedSlots, blockedSlots } = state.availabilityCache;

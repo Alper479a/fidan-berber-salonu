@@ -720,9 +720,10 @@
           el.blockBarberSelect.appendChild(opt2);
         });
 
-        // Saat seçenekleri (09:00 - 20:30)
+        // Saat seçenekleri (09:00 - en geç kapanış saati 22:00 öncesine kadar)
+        const latestCloseHour = DATA.shop.saturdayCloseHour || DATA.shop.closeHour;
         const [oh, om] = DATA.shop.openHour.split(":").map(Number);
-        const [ch, cm] = DATA.shop.closeHour.split(":").map(Number);
+        const [ch, cm] = latestCloseHour.split(":").map(Number);
         const startMin = oh * 60 + om;
         const endMin = ch * 60 + cm;
         const interval = DATA.shop.slotIntervalMinutes || 30;

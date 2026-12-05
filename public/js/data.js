@@ -25,6 +25,7 @@
     slotIntervalMinutes: 30,
     openHour: "09:00",
     closeHour: "21:00",
+    saturdayCloseHour: "22:00",
     closedDays: [0], // 0 = Pazar kapalı (0: Paz, 1: Pzt, ..., 6: Cmt)
     currency: "₺",
     pendingPriceText: "Fiyat Belirlenecek",
@@ -184,10 +185,11 @@
       experience: "Kurucu & Baş Usta",
       initials: "ÜF",
       specialties: ["Anatomik Makas Kesim", "Geleneksel Sıcak Havlu & Ustura", "Özel Damat Tıraşı"],
-      workHours: "Pzt – Cmt • 09:00 – 21:00",
+      workHours: "Pzt–Cum 09:00–21:00 • Cmt 22:00",
       offDays: [0], // Pazar izinli
       startHour: "09:00",
       endHour: "21:00",
+      saturdayEndHour: "22:00",
       bio: "Yılların meslek tecrübesiyle geleneksel berber zanaatını yüz hatlarına özel kesim ve kusursuz ustura ustalığıyla buluşturuyor.",
     },
     {
@@ -197,10 +199,11 @@
       experience: "Modern Stil & Tasarım",
       initials: "AF",
       specialties: ["Skin & Taper Fade", "Sakal Kontür & Tasarım", "Cilt & Keratin Bakımı"],
-      workHours: "Pzt – Cmt • 09:00 – 21:00",
+      workHours: "Pzt–Cum 09:00–21:00 • Cmt 22:00",
       offDays: [0], // Pazar izinli
       startHour: "09:00",
       endHour: "21:00",
+      saturdayEndHour: "22:00",
       bio: "Modern geçişli anatomik fade kesimler, keskin sakal hatları ve güncel erkek saç-cilt bakım trendlerinde uzman.",
     },
     {
@@ -210,10 +213,11 @@
       experience: "Bakım & Bakım Kürleri",
       initials: "BD",
       specialties: ["Buharlı Cilt Bakımı", "Keratin & Saç Güçlendirme", "Doğal Beyaz Kapatma"],
-      workHours: "Pzt – Cmt • 09:30 – 21:00",
+      workHours: "Pzt–Cum 09:30–21:00 • Cmt 22:00",
       offDays: [0], // Pazar izinli
       startHour: "09:30",
       endHour: "21:00",
+      saturdayEndHour: "22:00",
       bio: "Derinlemesine buharlı erkek cilt bakımı, onarıcı keratin kürleri ve doğal görünümlü renklendirme uygulamalarında uzman.",
     },
   ];
@@ -341,6 +345,16 @@
     return shop.pendingPriceText;
   }
 
+  /**
+   * Haftanın gününe göre (0: Pazar, 6: Cumartesi) salon kapanış saatini döndürür.
+   */
+  function getCloseHourForDay(dayOfWeek) {
+    if (dayOfWeek === 6 && shop.saturdayCloseHour) {
+      return shop.saturdayCloseHour;
+    }
+    return shop.closeHour;
+  }
+
   global.formatServicePrice = formatServicePrice;
   global.FIDAN_DATA = {
     PRICE_OVERRIDES_KEY,
@@ -348,6 +362,7 @@
     categories,
     services,
     barbers,
+    getCloseHourForDay,
     getPriceOverrides,
     savePriceOverrides,
     clearPriceOverrides,

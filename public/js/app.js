@@ -22,7 +22,7 @@
     offDays: DATA.shop.closedDays.slice(),
     startHour: DATA.shop.openHour,
     endHour: DATA.shop.closeHour,
-    saturdayEndHour: DATA.shop.saturdayCloseHour || "22:00",
+    saturdayEndHour: DATA.shop.saturdayCloseHour || "22:30",
     bio: "Seçtiğiniz tarih ve saatte müsait olan ilk ustamız otomatik olarak randevunuza atanır.",
   };
 
@@ -300,7 +300,24 @@
   // =========================================================================
 
   function formatHourUntil(timeStr) {
-    const hour = Number(String(timeStr || "").split(":")[0]);
+    const [hourStr, minStr] = String(timeStr || "").split(":");
+    const hour = Number(hourStr);
+    const minute = Number(minStr || 0);
+
+    if (minute !== 0) {
+      const ones = minute % 10;
+      if (ones === 2 || ones === 7 || minute === 20 || minute === 50) {
+        return `${timeStr}'ye Kadar`;
+      }
+      if (ones === 6) {
+        return `${timeStr}'ya Kadar`;
+      }
+      if (ones === 9 || minute === 10 || minute === 30 || minute === 40) {
+        return `${timeStr}'a Kadar`;
+      }
+      return `${timeStr}'e Kadar`;
+    }
+
     if (hour === 22 || hour === 20 || hour === 12 || hour === 2) {
       return `${timeStr}'ye Kadar`;
     }

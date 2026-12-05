@@ -1911,7 +1911,7 @@ button {
   height: 100%;
   min-height: 460px;
   border: 0;
-  filter: grayscale(100%) invert(92%) contrast(92%) hue-rotate(180deg) brightness(0.88);
+  filter: contrast(1.02) saturate(0.95) brightness(0.96);
 }
 
 .map-overlay-card {

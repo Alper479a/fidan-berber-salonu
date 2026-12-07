@@ -1,12 +1,16 @@
 /**
  * Fidan Berber Salonu - Yönetici (Admin) API (Cloudflare Pages Functions)
  * Uç noktalar (tümü `X-Admin-Pin` başlığı gerektirir):
- *   GET   /api/admin[?date=YYYY-MM-DD&barber_id=...]  (Randevular + bloklu saatler)
+ *   GET   /api/admin[?date=YYYY-MM-DD&barber_id=...]  (Randevular, bloklu saatler, takvim anahtarı)
  *   PATCH /api/admin                                  (Randevu durum güncelleme)
- *   POST  /api/admin                                  (Slot kapatma / açma: block | unblock)
+ *   POST  /api/admin                                  (block | unblock | create_appointment | change_pin)
  */
 
 const VALID_STATUSES = new Set(["confirmed", "completed", "cancelled"]);
+const SLOT_BLOCK_MINUTES = 30;
+const TRACKING_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const CALENDAR_TOKEN_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const PIN_HASH_SALT = "fidan_admin_salt_v1:";
 
 function getCorsHeaders(env) {
   const origin = env && env.ALLOWED_ORIGIN ? env.ALLOWED_ORIGIN : "*";
@@ -39,7 +43,7 @@ function dbMissingResponse(env) {
 }
 
 /**
- * Zamanlama saldırılarına karşı sabit süreli PIN karşılaştırması.
+ * Zamanlama saldırılarına karşı sabit süreli string karşılaştırması.
  */
 function timingSafeEqualString(a, b) {
   const strA = String(a);
@@ -54,11 +58,90 @@ function timingSafeEqualString(a, b) {
   return mismatch === 0;
 }
 
-function isAuthorizedAdmin(request, env) {
+/**
+ * Web Crypto API kullanarak yönetici şifresinin tuzlu SHA-256 hex özetini üretir.
+ */
+async function hashPin(pin) {
+  const normalized = PIN_HASH_SALT + String(pin || "").trim();
+  const data = new TextEncoder().encode(normalized);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  const hashBytes = new Uint8Array(hashBuffer);
+  return Array.from(hashBytes)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/**
+ * Eski kurulumlarda admin_settings tablosu yoksa otomatik oluşturur.
+ */
+async function ensureAdminSettingsTable(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS admin_settings (
+        setting_key TEXT PRIMARY KEY,
+        setting_value TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )`
+    )
+    .run();
+}
+
+function decodeProvidedPin(rawHeader) {
+  if (!rawHeader) return "";
+  let pin = String(rawHeader);
+  try {
+    pin = decodeURIComponent(pin);
+  } catch {
+    // Geçersiz yüzde kodlaması varsa ham değeri kullan
+  }
+  return pin.trim();
+}
+
+/**
+ * Yönetici PIN doğrulaması (önce D1 `admin_pin_hash`, yoksa `env.ADMIN_PIN || "1453"`).
+ */
+async function verifyAdminAuth(request, env) {
+  const providedPin = decodeProvidedPin(request.headers.get("X-Admin-Pin"));
+  if (!providedPin) {
+    return { authorized: false, hasCustomPin: false };
+  }
+
+  let customHashRow = null;
+  if (env && env.DB) {
+    try {
+      customHashRow = await env.DB.prepare(
+        `SELECT setting_value FROM admin_settings WHERE setting_key = 'admin_pin_hash' LIMIT 1`
+      ).first();
+    } catch {
+      try {
+        await ensureAdminSettingsTable(env.DB);
+        customHashRow = await env.DB.prepare(
+          `SELECT setting_value FROM admin_settings WHERE setting_key = 'admin_pin_hash' LIMIT 1`
+        ).first();
+      } catch (innerErr) {
+        console.error("admin_settings okuma hatası:", innerErr);
+      }
+    }
+  }
+
+  if (customHashRow && customHashRow.setting_value) {
+    const providedHash = await hashPin(providedPin);
+    return {
+      authorized: timingSafeEqualString(providedHash, customHashRow.setting_value),
+      hasCustomPin: true,
+    };
+  }
+
   const expectedPin = env && env.ADMIN_PIN ? String(env.ADMIN_PIN) : "1453";
-  const providedPin = request.headers.get("X-Admin-Pin");
-  if (!providedPin) return false;
-  return timingSafeEqualString(providedPin.trim(), expectedPin.trim());
+  return {
+    authorized: timingSafeEqualString(providedPin, expectedPin.trim()),
+    hasCustomPin: false,
+  };
+}
+
+async function isAuthorizedAdmin(request, env) {
+  const res = await verifyAdminAuth(request, env);
+  return res.authorized;
 }
 
 function unauthorizedResponse(env) {
@@ -72,9 +155,84 @@ function unauthorizedResponse(env) {
   );
 }
 
+function generateRandomToken(length, alphabet) {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (let i = 0; i < length; i++) {
+    out += alphabet[bytes[i] % alphabet.length];
+  }
+  return out;
+}
+
+function generateTrackingCode() {
+  return `FDN-${generateRandomToken(4, TRACKING_ALPHABET)}`;
+}
+
+async function getOrCreateCalendarToken(db) {
+  await ensureAdminSettingsTable(db);
+
+  const existing = await db
+    .prepare(
+      `SELECT setting_value FROM admin_settings WHERE setting_key = 'calendar_token' LIMIT 1`
+    )
+    .first();
+
+  if (existing && existing.setting_value) {
+    return existing.setting_value;
+  }
+
+  const newToken = generateRandomToken(24, CALENDAR_TOKEN_ALPHABET);
+  await db
+    .prepare(
+      `INSERT INTO admin_settings (setting_key, setting_value, updated_at)
+       VALUES ('calendar_token', ?, datetime('now'))
+       ON CONFLICT(setting_key) DO NOTHING`
+    )
+    .bind(newToken)
+    .run();
+
+  const finalRow = await db
+    .prepare(
+      `SELECT setting_value FROM admin_settings WHERE setting_key = 'calendar_token' LIMIT 1`
+    )
+    .first();
+
+  return finalRow && finalRow.setting_value ? finalRow.setting_value : newToken;
+}
+
 function sanitizeText(value, maxLength = 200) {
   if (value === undefined || value === null) return "";
   return String(value).trim().slice(0, maxLength);
+}
+
+function normalizeFlexibleAdminPhone(rawPhone) {
+  if (rawPhone === undefined || rawPhone === null) return "0000000000";
+  const trimmed = String(rawPhone).trim();
+  if (!trimmed) return "0000000000";
+
+  const digits = trimmed.replace(/\D/g, "");
+  if (!digits) return "0000000000";
+
+  if (digits.length === 10 && digits.startsWith("5")) return digits;
+  if (digits.length === 11 && digits.startsWith("05")) return digits.slice(1);
+  if (digits.length === 12 && digits.startsWith("905")) return digits.slice(2);
+  return digits.slice(0, 20);
+}
+
+function parseServices(rawServices) {
+  if (Array.isArray(rawServices)) {
+    return rawServices;
+  }
+  if (typeof rawServices === "string") {
+    try {
+      const parsed = JSON.parse(rawServices);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
 }
 
 function isValidDate(dateStr) {
@@ -92,6 +250,11 @@ function isValidDate(dateStr) {
 
 function isValidTime(timeStr) {
   return typeof timeStr === "string" && /^([01]\d|2[0-3]):([0-5]\d)$/.test(timeStr);
+}
+
+function timeToMinutes(timeStr) {
+  const [h, m] = timeStr.split(":").map(Number);
+  return h * 60 + m;
 }
 
 function getIstanbulTodayDate() {
@@ -141,7 +304,8 @@ export async function onRequestOptions({ env }) {
 }
 
 export async function onRequestGet({ request, env }) {
-  if (!isAuthorizedAdmin(request, env)) {
+  const auth = await verifyAdminAuth(request, env);
+  if (!auth.authorized) {
     return unauthorizedResponse(env);
   }
   if (!env || !env.DB) {
@@ -209,9 +373,10 @@ export async function onRequestGet({ request, env }) {
        ORDER BY blocked_date ASC, blocked_time ASC, id ASC`
     ).bind(...blockBinds);
 
-    const [appointmentsResult, blocksResult] = await Promise.all([
+    const [appointmentsResult, blocksResult, calendarToken] = await Promise.all([
       appointmentsStmt.all(),
       blocksStmt.all(),
+      getOrCreateCalendarToken(env.DB),
     ]);
 
     const appointments = (appointmentsResult.results || []).map(formatAppointmentRow);
@@ -222,6 +387,8 @@ export async function onRequestGet({ request, env }) {
         ok: true,
         appointments,
         blockedSlots,
+        calendarToken,
+        hasCustomPin: Boolean(auth.hasCustomPin),
       },
       200,
       env
@@ -240,7 +407,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPatch({ request, env }) {
-  if (!isAuthorizedAdmin(request, env)) {
+  if (!(await isAuthorizedAdmin(request, env))) {
     return unauthorizedResponse(env);
   }
   if (!env || !env.DB) {
@@ -351,7 +518,7 @@ export async function onRequestPatch({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!isAuthorizedAdmin(request, env)) {
+  if (!(await isAuthorizedAdmin(request, env))) {
     return unauthorizedResponse(env);
   }
   if (!env || !env.DB) {
@@ -373,7 +540,228 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    const action = sanitizeText(body.action, 16).toLowerCase();
+    const action = sanitizeText(body.action, 32).toLowerCase();
+
+    if (action === "change_pin") {
+      const newPin =
+        body.new_pin !== undefined && body.new_pin !== null
+          ? String(body.new_pin).trim()
+          : "";
+
+      if (newPin.length < 4 || newPin.length > 64) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: "Yeni yönetici şifresi en az 4, en fazla 64 karakter olmalıdır.",
+          },
+          400,
+          env
+        );
+      }
+
+      await ensureAdminSettingsTable(env.DB);
+      const pinHash = await hashPin(newPin);
+
+      await env.DB.prepare(
+        `INSERT INTO admin_settings (setting_key, setting_value, updated_at)
+         VALUES ('admin_pin_hash', ?, datetime('now'))
+         ON CONFLICT(setting_key) DO UPDATE SET
+           setting_value = excluded.setting_value,
+           updated_at = datetime('now')`
+      )
+        .bind(pinHash)
+        .run();
+
+      return jsonResponse(
+        {
+          ok: true,
+          message: "Yönetici şifresi başarıyla güncellendi.",
+        },
+        200,
+        env
+      );
+    }
+
+    if (action === "create_appointment") {
+      const customerName = sanitizeText(body.customer_name, 100);
+      const normalizedPhone = normalizeFlexibleAdminPhone(body.customer_phone);
+      const barberId = sanitizeText(body.barber_id, 64);
+      const barberName = sanitizeText(body.barber_name, 100);
+      const servicesList = parseServices(body.services);
+      const appointmentDate = sanitizeText(body.appointment_date, 10);
+      const appointmentTime = sanitizeText(body.appointment_time, 5);
+      const notes = sanitizeText(body.notes, 500);
+
+      const parsedDuration = Number(body.total_duration);
+      const totalDuration =
+        Number.isFinite(parsedDuration) && parsedDuration >= 15 && parsedDuration <= 480
+          ? Math.round(parsedDuration)
+          : 30;
+      const totalPriceText = sanitizeText(body.total_price_text, 64) || "Belirtilmedi";
+
+      if (
+        !customerName ||
+        !barberId ||
+        !barberName ||
+        servicesList.length === 0 ||
+        !appointmentDate ||
+        !appointmentTime
+      ) {
+        return jsonResponse(
+          {
+            ok: false,
+            error:
+              "Lütfen müşteri adı, usta, hizmetler, randevu tarihi ve saatini eksiksiz doldurunuz.",
+          },
+          400,
+          env
+        );
+      }
+
+      if (!isValidDate(appointmentDate)) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: "Geçersiz randevu tarihi formatı (YYYY-MM-DD).",
+          },
+          400,
+          env
+        );
+      }
+
+      if (!isValidTime(appointmentTime)) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: "Geçersiz randevu saati formatı (HH:MM).",
+          },
+          400,
+          env
+        );
+      }
+
+      const newStart = timeToMinutes(appointmentTime);
+      const newEnd = newStart + totalDuration;
+
+      const [existingAppointments, existingBlocks] = await Promise.all([
+        env.DB.prepare(
+          `SELECT appointment_time, total_duration
+           FROM appointments
+           WHERE barber_id = ? AND appointment_date = ? AND status != 'cancelled'`
+        )
+          .bind(barberId, appointmentDate)
+          .all(),
+        env.DB.prepare(
+          `SELECT blocked_time
+           FROM blocked_slots
+           WHERE barber_id = ? AND blocked_date = ?`
+        )
+          .bind(barberId, appointmentDate)
+          .all(),
+      ]);
+
+      const hasAppointmentConflict = (existingAppointments.results || []).some((row) => {
+        if (!isValidTime(row.appointment_time)) return false;
+        const existStart = timeToMinutes(row.appointment_time);
+        const existDuration = Math.max(
+          SLOT_BLOCK_MINUTES,
+          Number(row.total_duration) || SLOT_BLOCK_MINUTES
+        );
+        const existEnd = existStart + existDuration;
+        return newStart < existEnd && newEnd > existStart;
+      });
+
+      const hasBlockedConflict = (existingBlocks.results || []).some((row) => {
+        if (!isValidTime(row.blocked_time)) return false;
+        const blockStart = timeToMinutes(row.blocked_time);
+        const blockEnd = blockStart + SLOT_BLOCK_MINUTES;
+        return newStart < blockEnd && newEnd > blockStart;
+      });
+
+      if (hasAppointmentConflict || hasBlockedConflict) {
+        return jsonResponse(
+          {
+            ok: false,
+            error:
+              "Seçtiğiniz saat diliminde bu ustanın başka bir randevusu veya kapalı saati bulunuyor.",
+          },
+          409,
+          env
+        );
+      }
+
+      const servicesJson = JSON.stringify(servicesList);
+      let createdRow = null;
+
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const trackingCode = generateTrackingCode();
+        try {
+          const insertResult = await env.DB.prepare(
+            `INSERT INTO appointments (
+              tracking_code, customer_name, customer_phone, barber_id, barber_name,
+              services_json, total_duration, total_price_text,
+              appointment_date, appointment_time, notes, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed')`
+          )
+            .bind(
+              trackingCode,
+              customerName,
+              normalizedPhone,
+              barberId,
+              barberName,
+              servicesJson,
+              totalDuration,
+              totalPriceText,
+              appointmentDate,
+              appointmentTime,
+              notes
+            )
+            .run();
+
+          if (insertResult && insertResult.success) {
+            createdRow = await env.DB.prepare(
+              `SELECT id, tracking_code, customer_name, customer_phone, barber_id, barber_name,
+                      services_json, total_duration, total_price_text, appointment_date,
+                      appointment_time, notes, status, created_at
+               FROM appointments
+               WHERE tracking_code = ?
+               LIMIT 1`
+            )
+              .bind(trackingCode)
+              .first();
+            break;
+          }
+        } catch (insertErr) {
+          const msg = String(insertErr && insertErr.message ? insertErr.message : "");
+          if (msg.includes("UNIQUE") && attempt < 4) {
+            continue;
+          }
+          throw insertErr;
+        }
+      }
+
+      if (!createdRow) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: "Randevu oluşturulurken benzersiz takip kodu üretilemedi.",
+          },
+          500,
+          env
+        );
+      }
+
+      return jsonResponse(
+        {
+          ok: true,
+          message: "Randevu usta takvimine eklendi.",
+          appointment: formatAppointmentRow(createdRow),
+        },
+        201,
+        env
+      );
+    }
+
     const barberId = sanitizeText(body.barber_id, 64);
     const blockedDate = sanitizeText(body.blocked_date || body.date, 10);
     const blockedTime = sanitizeText(body.blocked_time || body.time, 5);
@@ -384,7 +772,8 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse(
         {
           ok: false,
-          error: "Geçersiz işlem. 'action' değeri 'block' veya 'unblock' olmalıdır.",
+          error:
+            "Geçersiz işlem. 'action' değeri 'block', 'unblock', 'create_appointment' veya 'change_pin' olmalıdır.",
         },
         400,
         env
@@ -505,7 +894,7 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse(
       {
         ok: false,
-        error: "Kapalı saat işlemi sırasında sunucu hatası oluştu.",
+        error: "Yönetici işlemi sırasında sunucu hatası oluştu.",
       },
       500,
       env

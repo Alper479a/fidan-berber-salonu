@@ -43,17 +43,6 @@
       box-shadow: var(--gold-glow);
     }
 
-    .admin-pin-hint {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(201, 162, 77, 0.08);
-      border: 1px solid var(--gold-border);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
     .admin-source-badge {
       display: inline-flex;
       align-items: center;
@@ -137,6 +126,13 @@
       gap: 14px;
     }
 
+    .admin-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .admin-filter-field {
       display: flex;
       flex-direction: column;
@@ -213,6 +209,196 @@
       box-shadow: var(--shadow-md);
     }
 
+    /* Sekme 1: Usta Takvimleri */
+    .cal-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cal-columns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cal-columns-grid.is-single {
+      grid-template-columns: 1fr;
+    }
+
+    .cal-barber-col {
+      background: rgba(11, 13, 16, 0.62);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .cal-barber-header {
+      padding: 16px;
+      background: linear-gradient(145deg, rgba(201, 162, 77, 0.12) 0%, rgba(26, 31, 40, 0.85) 100%);
+      border-bottom: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cal-barber-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cal-barber-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cal-avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--bg-elevated);
+      color: var(--gold-hover);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cal-count-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-hover);
+      white-space: nowrap;
+    }
+
+    .cal-slots-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
+    .cal-empty-slot {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(26, 31, 40, 0.45);
+      border: 1px dashed rgba(245, 242, 235, 0.12);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      transition: all var(--transition-fast);
+      text-align: left;
+    }
+
+    .cal-empty-slot:hover {
+      border-color: var(--gold);
+      background: rgba(201, 162, 77, 0.1);
+      color: var(--gold-hover);
+    }
+
+    .cal-empty-slot strong {
+      color: var(--text-primary);
+      font-size: 0.88rem;
+    }
+
+    .cal-empty-slot:hover strong {
+      color: var(--gold-hover);
+    }
+
+    .cal-blocked-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(231, 76, 60, 0.08);
+      border: 1px solid rgba(231, 76, 60, 0.28);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .cal-continuation-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(201, 162, 77, 0.06);
+      border-left: 3px solid var(--gold-dark);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cal-appt-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(145deg, rgba(26, 31, 40, 0.96) 0%, rgba(18, 22, 28, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cal-appt-card.is-completed {
+      border-color: rgba(93, 173, 226, 0.35);
+      border-left-color: #5DADE2;
+    }
+
+    .cal-appt-card.is-cancelled {
+      border-color: rgba(231, 76, 60, 0.3);
+      border-left-color: var(--danger);
+      opacity: 0.72;
+    }
+
+    .cal-appt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cal-appt-time {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--gold-hover);
+    }
+
+    .cal-appt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Tablo */
     .admin-table-wrap {
       overflow-x: auto;
     }
@@ -220,7 +406,7 @@
     .admin-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 860px;
+      min-width: 920px;
       font-size: 0.9rem;
     }
 
@@ -282,7 +468,7 @@
 
     .btn-xs {
       padding: 6px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       border-radius: 6px;
     }
 
@@ -294,6 +480,17 @@
 
     .btn-success-soft:hover {
       background: var(--success);
+      color: var(--bg-primary);
+    }
+
+    .btn-cal-link {
+      background: rgba(201, 162, 77, 0.12);
+      color: var(--gold-hover);
+      border: 1px solid var(--gold-border);
+    }
+
+    .btn-cal-link:hover {
+      background: var(--gold);
       color: var(--bg-primary);
     }
 
@@ -323,6 +520,52 @@
       text-decoration: underline;
     }
 
+    /* Sekme 3: Dış Takvim & Telefon Eşitleme */
+    .sync-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sync-barber-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 13, 16, 0.65);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sync-url-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .sync-url-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+    }
+
+    .sync-help-text {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Sekme 4: Saat Kapatma */
     .blocks-grid {
       display: grid;
       grid-template-columns: 340px minmax(0, 1fr);
@@ -354,6 +597,7 @@
       border: 1px solid var(--border-subtle);
     }
 
+    /* Sekme 5: Fiyat Önizleme */
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -409,14 +653,87 @@
       white-space: pre;
     }
 
+    /* Sekme 6: Şifre Değiştir */
+    .security-card {
+      max-width: 480px;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 13, 16, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Yeni Randevu Oluştur Modalı */
+    .modal-card.modal-wide {
+      max-width: 640px;
+    }
+
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .create-services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .create-service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 13, 16, 0.72);
+      border: 1px solid var(--border-medium);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .create-service-item.is-checked {
+      border-color: var(--gold);
+      background: rgba(201, 162, 77, 0.12);
+    }
+
+    .create-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin: 12px 0 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(201, 162, 77, 0.08);
+      border: 1px solid var(--gold-border);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1100px) {
+      .cal-columns-grid,
+      .sync-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 992px) {
       .admin-kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .blocks-grid {
+      .blocks-grid,
+      .pricing-grid {
         grid-template-columns: 1fr;
       }
-      .pricing-grid {
+    }
+
+    @media (max-width: 640px) {
+      .modal-form-grid,
+      .create-services-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -453,25 +770,25 @@
 
   <main class="admin-main">
     <div class="container">
-      <!-- PIN Giriş Ekranı -->
+      <!-- Şifre Giriş Ekranı -->
       <section id="admin-login-section" class="admin-login-wrap">
         <div class="admin-login-header">
           <img src="assets/img/fidan-logo.png" alt="Fidan Amblem" width="88" height="88">
           <span class="modal-eyebrow">USTA &amp; SALON YÖNETİMİ</span>
           <h1 class="modal-title" style="font-size: 1.6rem;">Yönetici Girişi</h1>
           <p class="modal-desc" style="margin-bottom: 0; margin-top: 6px;">
-            Randevuları, mola saatlerini ve fiyat önizlemelerini yönetmek için PIN kodunuzu giriniz.
+            Randevuları, usta takvimlerini ve salon ayarlarını yönetmek için şifrenizi giriniz.
           </p>
         </div>
 
         <form id="admin-login-form" novalidate>
           <div class="form-group">
-            <label for="admin-pin-input" class="form-label">Yönetici PIN Kodu</label>
+            <label for="admin-pin-input" class="form-label">Yönetici Şifresi / PIN</label>
             <input
               type="password"
               id="admin-pin-input"
               class="form-input"
-              placeholder="PIN kodunu giriniz"
+              placeholder="Şifre veya PIN giriniz"
               autocomplete="current-password"
               required
             >
@@ -479,11 +796,6 @@
           <div id="admin-login-error" class="hidden" style="color: var(--danger); font-size: 0.86rem; margin-bottom: 12px;"></div>
           <button type="submit" id="admin-login-btn" class="btn btn-primary btn-block">Giriş Yap</button>
         </form>
-
-        <div class="admin-pin-hint">
-          <strong>Not:</strong> Varsayılan geliştirici / test PIN kodu <code>1453</code> olarak tanımlıdır.
-          Cloudflare Pages canlı ortamında <code>ADMIN_PIN</code> ortam değişkeni ile dilediğiniz zaman değiştirebilirsiniz.
-        </div>
       </section>
 
       <!-- Ana Yönetim Ekranı -->
@@ -508,7 +820,7 @@
           </div>
         </div>
 
-        <!-- Filtre Çubuğu -->
+        <!-- Filtre & Hızlı İşlem Çubuğu -->
         <div class="admin-toolbar">
           <div class="admin-filters">
             <div class="admin-filter-field">
@@ -529,22 +841,53 @@
             </div>
           </div>
 
-          <button type="button" id="admin-refresh-btn" class="btn btn-outline btn-sm">Yenile</button>
+          <div class="admin-toolbar-actions">
+            <button type="button" id="open-create-modal-btn" class="btn btn-primary btn-sm">+ Yeni Randevu Oluştur</button>
+            <button type="button" id="admin-refresh-btn" class="btn btn-outline btn-sm">Yenile</button>
+          </div>
         </div>
 
         <!-- Panel Sekmeleri -->
         <div class="admin-tabs" role="tablist">
-          <button type="button" class="admin-tab-btn active" data-admin-tab="appointments">Randevu Listesi</button>
+          <button type="button" class="admin-tab-btn active" data-admin-tab="calendars">Usta Takvimleri (Günlük)</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="appointments">Randevu Listesi</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="sync">Dış Takvim &amp; Telefon Eşitleme</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="blocks">Saat Kapatma &amp; Mola</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="pricing">Hızlı Fiyat Tarifesi Önizleme</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="pricing">Fiyat Önizleme</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="security">Şifre Değiştir</button>
         </div>
 
-        <!-- Sekme 1: Randevular -->
-        <div id="tab-appointments" class="admin-panel">
+        <!-- Sekme 1: Usta Takvimleri (Günlük) -->
+        <div id="tab-calendars" class="admin-panel">
+          <div class="cal-topbar">
+            <div>
+              <h2 class="panel-title" style="font-size: 1.24rem; margin-bottom: 2px;">Ustaların Günlük Takvim Görünümü</h2>
+              <p id="cal-selected-date-label" class="panel-desc" style="font-size: 0.86rem;"></p>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--text-secondary);">
+              Boş bir saat dilimine tıklayarak o ustaya anında randevu ekleyebilirsiniz.
+            </span>
+          </div>
+          <div id="admin-calendars-grid" class="cal-columns-grid"></div>
+        </div>
+
+        <!-- Sekme 2: Randevu Listesi -->
+        <div id="tab-appointments" class="admin-panel hidden">
           <div id="admin-appointments-container" class="admin-table-wrap"></div>
         </div>
 
-        <!-- Sekme 2: Saat Kapatma / Mola -->
+        <!-- Sekme 3: Dış Takvim & Telefon Eşitleme -->
+        <div id="tab-sync" class="admin-panel hidden">
+          <div style="margin-bottom: 18px;">
+            <h2 class="panel-title" style="font-size: 1.24rem; margin-bottom: 4px;">Dış Takvim &amp; Telefon Eşitleme (Her Usta İçin Ayrı)</h2>
+            <p class="panel-desc" style="font-size: 0.88rem;">
+              Her ustanın kendi telefonuna veya Google/Apple Takvimine özel canlı abonelik bağlantısını kopyalayın ya da tüm randevularını <code>.ics</code> olarak indirin.
+            </p>
+          </div>
+          <div id="admin-sync-grid" class="sync-cards-grid"></div>
+        </div>
+
+        <!-- Sekme 4: Saat Kapatma / Mola -->
         <div id="tab-blocks" class="admin-panel hidden">
           <div class="blocks-grid">
             <form id="block-slot-form" class="block-form-card">
@@ -583,7 +926,7 @@
           </div>
         </div>
 
-        <!-- Sekme 3: Hızlı Fiyat Tarifesi Önizlemesi -->
+        <!-- Sekme 5: Fiyat Önizleme -->
         <div id="tab-pricing" class="admin-panel hidden">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
             <div>
@@ -606,9 +949,125 @@
             <pre id="pricing-code-preview" class="code-export-box"></pre>
           </div>
         </div>
+
+        <!-- Sekme 6: Şifre Değiştir -->
+        <div id="tab-security" class="admin-panel hidden">
+          <div class="security-card">
+            <h2 class="panel-title" style="font-size: 1.24rem; margin-bottom: 6px;">Yönetici Şifresini Değiştir</h2>
+            <p class="panel-desc" style="font-size: 0.86rem; margin-bottom: 18px;">
+              Panel giriş şifrenizi güvenli bir şekilde güncelleyin (en az 4 karakter).
+            </p>
+
+            <form id="change-pin-form" novalidate>
+              <div class="form-group">
+                <label for="sec-current-pin" class="form-label">Mevcut Şifre</label>
+                <input type="password" id="sec-current-pin" class="form-input" placeholder="Mevcut şifreniz" autocomplete="current-password" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sec-new-pin" class="form-label">Yeni Şifre <span class="optional-mark">(En az 4 karakter)</span></label>
+                <input type="password" id="sec-new-pin" class="form-input" placeholder="Yeni şifreniz" autocomplete="new-password" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sec-confirm-pin" class="form-label">Yeni Şifre (Tekrar)</label>
+                <input type="password" id="sec-confirm-pin" class="form-input" placeholder="Yeni şifrenizi tekrar giriniz" autocomplete="new-password" required>
+              </div>
+
+              <div id="sec-feedback" class="hidden" style="font-size: 0.86rem; margin-bottom: 12px;"></div>
+
+              <button type="submit" id="sec-submit-btn" class="btn btn-primary btn-block">Şifreyi Güncelle</button>
+            </form>
+          </div>
+        </div>
       </section>
     </div>
   </main>
+
+  <!-- Yönetici Randevu Oluşturma Modalı -->
+  <div id="create-appointment-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">YÖNETİCİ HIZLI KAYIT</span>
+          <h3 id="create-modal-title" class="modal-title">Yeni Randevu Oluştur</h3>
+        </div>
+        <button type="button" id="close-create-modal" class="modal-close-btn" aria-label="Pencereyi Kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="create-appointment-form" novalidate>
+          <div class="modal-form-grid">
+            <div class="form-group">
+              <label for="create-barber-select" class="form-label">Usta <span class="required-mark">*</span></label>
+              <select id="create-barber-select" class="form-input" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="create-date-input" class="form-label">Tarih <span class="required-mark">*</span></label>
+              <input type="date" id="create-date-input" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label for="create-time-select" class="form-label">Saat <span class="required-mark">*</span></label>
+              <select id="create-time-select" class="form-input" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Hizmetler <span class="required-mark">*</span></label>
+            <div id="create-services-list" class="create-services-grid"></div>
+          </div>
+
+          <div class="create-summary-bar">
+            <span>Toplam Süre: <strong id="create-total-duration" style="color: var(--text-primary);">0 dk</strong></span>
+            <span>Toplam Tutar: <strong id="create-total-price" style="color: var(--gold-hover);">0 ₺</strong></span>
+          </div>
+
+          <div class="modal-form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="form-group">
+              <label for="create-customer-name" class="form-label">Müşteri Adı Soyadı <span class="required-mark">*</span></label>
+              <input type="text" id="create-customer-name" class="form-input" placeholder="Örn: Mehmet Yılmaz" required>
+            </div>
+
+            <div class="form-group">
+              <label for="create-customer-phone" class="form-label">Telefon <span class="optional-mark">(İsteğe Bağlı)</span></label>
+              <input type="tel" id="create-customer-phone" class="form-input" placeholder="05XX XXX XX XX">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="create-notes" class="form-label">Not <span class="optional-mark">(İsteğe Bağlı)</span></label>
+            <input type="text" id="create-notes" class="form-input" placeholder="Örn: Telefonla aradı / Dükkandan randevu">
+          </div>
+
+          <div id="create-form-error" class="hidden" style="color: var(--danger); font-size: 0.86rem; margin-bottom: 12px;"></div>
+
+          <button type="submit" id="create-submit-btn" class="btn btn-primary btn-block">Randevuyu Kaydet</button>
+        </form>
+
+        <!-- Kayıt Başarı & Takvime Ekleme Kutusu -->
+        <div id="create-success-box" class="hidden" style="text-align: center; padding-top: 8px;">
+          <div class="tracking-code-card" style="margin-bottom: 14px;">
+            <span class="tracking-code-label">Randevu Oluşturuldu • Takip Kodu</span>
+            <div id="create-success-code" class="tracking-code-value">FDN-0000</div>
+          </div>
+          <p id="create-success-info" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 18px;"></p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <a id="create-success-gcal-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📅 Google Takvim'e Ekle</a>
+            <button type="button" id="create-success-ics-btn" class="btn btn-outline btn-sm">📥 .ics İndir</button>
+            <button type="button" id="create-another-btn" class="btn btn-outline btn-sm">+ Yeni Ekle</button>
+            <button type="button" id="create-done-btn" class="btn btn-ghost btn-sm">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
@@ -622,11 +1081,21 @@
       const API = global.FidanAPI;
       const SESSION_PIN_KEY = "fidan_admin_pin_v1";
 
+      const TR_DAYS_FULL = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+      const TR_MONTHS_FULL = [
+        "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+      ];
+
       const adminState = {
         pin: "",
-        activeTab: "appointments",
+        activeTab: "calendars",
+        dataSource: "local",
+        calendarToken: "",
+        hasCustomPin: false,
         appointments: [],
         blockedSlots: [],
+        lastCreatedAppointment: null,
       };
 
       const el = {
@@ -648,8 +1117,13 @@
         allDatesToggle: doc.getElementById("admin-all-dates-toggle"),
         barberFilter: doc.getElementById("admin-barber-filter"),
         refreshBtn: doc.getElementById("admin-refresh-btn"),
+        openCreateModalBtn: doc.getElementById("open-create-modal-btn"),
 
+        calSelectedDateLabel: doc.getElementById("cal-selected-date-label"),
+        calendarsGrid: doc.getElementById("admin-calendars-grid"),
         appointmentsContainer: doc.getElementById("admin-appointments-container"),
+        syncGrid: doc.getElementById("admin-sync-grid"),
+
         blocksList: doc.getElementById("admin-blocks-list"),
         blockForm: doc.getElementById("block-slot-form"),
         blockBarberSelect: doc.getElementById("block-barber-select"),
@@ -663,6 +1137,36 @@
         pricingCopyBtn: doc.getElementById("pricing-copy-code-btn"),
         pricingResetBtn: doc.getElementById("pricing-reset-btn"),
         pricingCodePreview: doc.getElementById("pricing-code-preview"),
+
+        changePinForm: doc.getElementById("change-pin-form"),
+        secCurrentPin: doc.getElementById("sec-current-pin"),
+        secNewPin: doc.getElementById("sec-new-pin"),
+        secConfirmPin: doc.getElementById("sec-confirm-pin"),
+        secFeedback: doc.getElementById("sec-feedback"),
+        secSubmitBtn: doc.getElementById("sec-submit-btn"),
+
+        createModal: doc.getElementById("create-appointment-modal"),
+        closeCreateModalBtn: doc.getElementById("close-create-modal"),
+        createForm: doc.getElementById("create-appointment-form"),
+        createBarberSelect: doc.getElementById("create-barber-select"),
+        createDateInput: doc.getElementById("create-date-input"),
+        createTimeSelect: doc.getElementById("create-time-select"),
+        createServicesList: doc.getElementById("create-services-list"),
+        createTotalDuration: doc.getElementById("create-total-duration"),
+        createTotalPrice: doc.getElementById("create-total-price"),
+        createCustomerName: doc.getElementById("create-customer-name"),
+        createCustomerPhone: doc.getElementById("create-customer-phone"),
+        createNotes: doc.getElementById("create-notes"),
+        createFormError: doc.getElementById("create-form-error"),
+        createSubmitBtn: doc.getElementById("create-submit-btn"),
+        createSuccessBox: doc.getElementById("create-success-box"),
+        createSuccessCode: doc.getElementById("create-success-code"),
+        createSuccessInfo: doc.getElementById("create-success-info"),
+        createSuccessGcalBtn: doc.getElementById("create-success-gcal-btn"),
+        createSuccessIcsBtn: doc.getElementById("create-success-ics-btn"),
+        createAnotherBtn: doc.getElementById("create-another-btn"),
+        createDoneBtn: doc.getElementById("create-done-btn"),
+
         toastContainer: doc.getElementById("toast-container"),
       };
 
@@ -686,12 +1190,195 @@
         setTimeout(() => toast.remove(), 3400);
       }
 
+      function timeToMinutes(timeStr) {
+        const [h, m] = String(timeStr || "00:00").split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      function minutesToTime(totalMin) {
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      }
+
+      function formatDateTurkish(dateStr) {
+        if (!dateStr) return "";
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return `${d} ${TR_MONTHS_FULL[m - 1]} ${y}, ${TR_DAYS_FULL[dt.getUTCDay()]}`;
+      }
+
+      function getBarberById(barberId) {
+        return DATA.barbers.find((b) => b.id === barberId) || null;
+      }
+
       function getBarberName(barberId) {
-        const found = DATA.barbers.find((b) => b.id === barberId);
+        const found = getBarberById(barberId);
         return found ? found.name : barberId;
       }
 
+      function isRealPhone(rawPhone) {
+        return Boolean(rawPhone && rawPhone !== "0000000000" && API.normalizePhone(rawPhone));
+      }
+
+      async function copyTextToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg, "success");
+            return;
+          }
+        } catch {
+          // Fallback kopyalama
+        }
+        const ta = doc.createElement("textarea");
+        ta.value = text;
+        doc.body.appendChild(ta);
+        ta.select();
+        doc.execCommand("copy");
+        ta.remove();
+        showToast(successMsg, "success");
+      }
+
+      // =====================================================================
+      // Google Takvim & .ics Takvim Dışa Aktarım Yardımcıları
+      // =====================================================================
+
+      function formatUtcCalendarTimestamp(dateStr, timeStr, addMinutes = 0) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const [hh, mm] = timeStr.split(":").map(Number);
+        // Türkiye kalıcı UTC+3 -> UTC için 3 saat çıkar
+        const utcMs = Date.UTC(y, m - 1, d, hh - 3, mm + addMinutes, 0);
+        const dt = new Date(utcMs);
+        const pad = (n) => String(n).padStart(2, "0");
+        return (
+          `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}` +
+          `T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}${pad(dt.getUTCSeconds())}Z`
+        );
+      }
+
+      function escapeIcsText(str) {
+        return String(str || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,")
+          .replace(/\r?\n/g, "\\n");
+      }
+
+      function buildGoogleCalendarUrl(appt) {
+        const duration = Math.max(15, Number(appt.total_duration) || 30);
+        const dtStart = formatUtcCalendarTimestamp(appt.appointment_date, appt.appointment_time, 0);
+        const dtEnd = formatUtcCalendarTimestamp(appt.appointment_date, appt.appointment_time, duration);
+        const servicesText = (appt.services || []).map((s) => s.name).join(", ");
+        const phoneText = isRealPhone(appt.customer_phone)
+          ? API.formatPhoneDisplay(appt.customer_phone)
+          : "Belirtilmedi";
+
+        const title = `[${appt.barber_name}] ${appt.customer_name} - ${servicesText}`;
+        const details = [
+          `Takip Kodu: ${appt.tracking_code}`,
+          `Usta: ${appt.barber_name}`,
+          `Müşteri: ${appt.customer_name}`,
+          `Telefon: ${phoneText}`,
+          `Hizmetler: ${servicesText} (${duration} dk)`,
+          `Tutar: ${appt.total_price_text}`,
+          appt.notes ? `Not: ${appt.notes}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        const params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: title,
+          dates: `${dtStart}/${dtEnd}`,
+          details,
+          location: DATA.shop.address,
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
+      function buildIcsCalendarContent(appointmentsList, calendarName) {
+        const dtStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Fidan Berber Salonu//Usta Takvimi//TR",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          `X-WR-CALNAME:${escapeIcsText(calendarName)}`,
+          "X-WR-TIMEZONE:Europe/Istanbul",
+        ];
+
+        (appointmentsList || []).forEach((appt) => {
+          if (!appt || appt.status === "cancelled") return;
+          const duration = Math.max(15, Number(appt.total_duration) || 30);
+          const dtStart = formatUtcCalendarTimestamp(appt.appointment_date, appt.appointment_time, 0);
+          const dtEnd = formatUtcCalendarTimestamp(appt.appointment_date, appt.appointment_time, duration);
+          const servicesText = (appt.services || []).map((s) => s.name).join(", ");
+          const phoneText = isRealPhone(appt.customer_phone)
+            ? API.formatPhoneDisplay(appt.customer_phone)
+            : "Belirtilmedi";
+
+          const desc = [
+            `Takip Kodu: ${appt.tracking_code}`,
+            `Usta: ${appt.barber_name}`,
+            `Müşteri: ${appt.customer_name}`,
+            `Telefon: ${phoneText}`,
+            `Hizmetler: ${servicesText} (${duration} dk)`,
+            `Tutar: ${appt.total_price_text}`,
+            appt.notes ? `Not: ${appt.notes}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n");
+
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:${appt.tracking_code || appt.id}@fidanberbersalonu`,
+            `DTSTAMP:${dtStamp}`,
+            `DTSTART:${dtStart}`,
+            `DTEND:${dtEnd}`,
+            `SUMMARY:${escapeIcsText(`[${appt.barber_name}] ${appt.customer_name} - ${servicesText}`)}`,
+            `DESCRIPTION:${escapeIcsText(desc)}`,
+            `LOCATION:${escapeIcsText(DATA.shop.address)}`,
+            "STATUS:CONFIRMED",
+            "END:VEVENT"
+          );
+        });
+
+        lines.push("END:VCALENDAR");
+        return lines.join("\r\n");
+      }
+
+      function triggerIcsDownload(filename, icsContent) {
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = doc.createElement("a");
+        a.href = url;
+        a.download = filename;
+        doc.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadSingleAppointmentIcs(appt) {
+        if (!appt) return;
+        const content = buildIcsCalendarContent([appt], `${DATA.shop.name} - ${appt.barber_name}`);
+        triggerIcsDownload(`fidan-${appt.tracking_code || appt.id}.ics`, content);
+        showToast(`${appt.tracking_code} takvim dosyası indirildi.`, "success");
+      }
+
+      function findAppointmentById(idValue) {
+        const idNum = Number(idValue);
+        return (adminState.appointments || []).find((a) => Number(a.id) === idNum) || null;
+      }
+
+      // =====================================================================
+      // Üst Durum & Kontroller
+      // =====================================================================
+
       function updateSourceBadge(source) {
+        adminState.dataSource = source === "api" ? "api" : "local";
         el.sourceBadge.classList.remove("hidden", "is-api", "is-local");
         if (source === "api") {
           el.sourceBadge.classList.add("is-api");
@@ -706,8 +1393,8 @@
         const today = API.getIstanbulTodayDate();
         el.dateFilter.value = today;
         el.blockDateInput.value = today;
+        el.createDateInput.value = today;
 
-        // Usta filtre ve saat kapatma selectleri
         DATA.barbers.forEach((b) => {
           const opt1 = doc.createElement("option");
           opt1.value = b.id;
@@ -718,9 +1405,14 @@
           opt2.value = b.id;
           opt2.textContent = b.name;
           el.blockBarberSelect.appendChild(opt2);
+
+          const opt3 = doc.createElement("option");
+          opt3.value = b.id;
+          opt3.textContent = b.name;
+          el.createBarberSelect.appendChild(opt3);
         });
 
-        // Saat seçenekleri (09:00 - en geç kapanış saati 22:00 öncesine kadar)
+        // Saat seçenekleri (08:30 - en geç kapanış saati 22:30 öncesine kadar)
         const latestCloseHour = DATA.shop.saturdayCloseHour || DATA.shop.closeHour;
         const [oh, om] = DATA.shop.openHour.split(":").map(Number);
         const [ch, cm] = latestCloseHour.split(":").map(Number);
@@ -729,14 +1421,35 @@
         const interval = DATA.shop.slotIntervalMinutes || 30;
 
         for (let m = startMin; m < endMin; m += interval) {
-          const hh = String(Math.floor(m / 60)).padStart(2, "0");
-          const mm = String(m % 60).padStart(2, "0");
-          const t = `${hh}:${mm}`;
-          const opt = doc.createElement("option");
-          opt.value = t;
-          opt.textContent = t;
-          el.blockTimeSelect.appendChild(opt);
+          const t = minutesToTime(m);
+          const optBlock = doc.createElement("option");
+          optBlock.value = t;
+          optBlock.textContent = t;
+          el.blockTimeSelect.appendChild(optBlock);
+
+          const optCreate = doc.createElement("option");
+          optCreate.value = t;
+          optCreate.textContent = t;
+          el.createTimeSelect.appendChild(optCreate);
         }
+
+        // Yeni randevu modalı hizmet listesi
+        el.createServicesList.innerHTML = DATA.services
+          .map((srv) => {
+            const pText = DATA.formatServicePrice(srv);
+            return `
+              <label class="create-service-item" data-create-service-id="${escapeHtml(srv.id)}">
+                <input type="checkbox" value="${escapeHtml(srv.id)}" style="margin-top: 3px; accent-color: var(--gold);">
+                <div>
+                  <div style="font-weight: 600; color: var(--text-primary); line-height: 1.25;">${escapeHtml(srv.name)}</div>
+                  <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">
+                    ${Number(srv.duration)} dk • <span style="color: var(--gold-hover);">${escapeHtml(pText)}</span>
+                  </div>
+                </div>
+              </label>
+            `;
+          })
+          .join("");
       }
 
       function updateKpis() {
@@ -763,6 +1476,224 @@
         return "Onaylı";
       }
 
+      // =====================================================================
+      // Sekme 1: Her Usta İçin Ayrı Görsel Takvim
+      // =====================================================================
+
+      function renderBarberCalendars() {
+        const targetDate = el.dateFilter.value || API.getIstanbulTodayDate();
+        const [y, m, d] = targetDate.split("-").map(Number);
+        const dayOfWeek = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        const isClosedDay = DATA.shop.closedDays.includes(dayOfWeek);
+
+        const dayCloseHour = DATA.getCloseHourForDay
+          ? DATA.getCloseHourForDay(dayOfWeek)
+          : (dayOfWeek === 6 ? (DATA.shop.saturdayCloseHour || DATA.shop.closeHour) : DATA.shop.closeHour);
+        const openMin = timeToMinutes(DATA.shop.openHour);
+        const closeMin = timeToMinutes(dayCloseHour);
+        const interval = DATA.shop.slotIntervalMinutes || 30;
+
+        el.calSelectedDateLabel.textContent =
+          `${formatDateTurkish(targetDate)} • Çalışma Saatleri: ${isClosedDay ? "Kapalı (Pazar)" : `${DATA.shop.openHour} – ${dayCloseHour}`}`;
+
+        const selectedBarberFilter = el.barberFilter.value;
+        const barbersToShow = selectedBarberFilter
+          ? DATA.barbers.filter((b) => b.id === selectedBarberFilter)
+          : DATA.barbers;
+
+        el.calendarsGrid.classList.toggle("is-single", barbersToShow.length === 1);
+
+        const dayAppointments = (adminState.appointments || []).filter(
+          (a) => a.appointment_date === targetDate
+        );
+        const dayBlocks = (adminState.blockedSlots || []).filter(
+          (b) => b.blocked_date === targetDate
+        );
+
+        el.calendarsGrid.innerHTML = barbersToShow
+          .map((barber) => {
+            const barberAppts = dayAppointments.filter((a) => a.barber_id === barber.id);
+            const activeAppts = barberAppts.filter((a) => a.status !== "cancelled");
+            const barberBlocks = dayBlocks.filter((b) => b.barber_id === barber.id);
+
+            let slotsHtml = "";
+            if (isClosedDay && barberAppts.length === 0 && barberBlocks.length === 0) {
+              slotsHtml = `
+                <div style="padding: 18px 12px; text-align: center; color: var(--text-secondary); font-size: 0.86rem;">
+                  Pazar günü salon kapalıdır.<br>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-xs"
+                    style="margin-top: 10px;"
+                    data-action="quick-create"
+                    data-barber="${escapeHtml(barber.id)}"
+                    data-date="${escapeHtml(targetDate)}"
+                    data-time="10:00"
+                  >
+                    + Özel Pazar Randevusu Ekle
+                  </button>
+                </div>
+              `;
+            } else {
+              const slotRows = [];
+              for (let slotMin = openMin; slotMin < closeMin; slotMin += interval) {
+                const timeStr = minutesToTime(slotMin);
+
+                // Bu slotta başlayan aktif veya iptal randevular
+                const startingActive = activeAppts.find((a) => a.appointment_time === timeStr);
+                const continuingActive = !startingActive
+                  ? activeAppts.find((a) => {
+                      const s = timeToMinutes(a.appointment_time);
+                      const dur = Math.max(interval, Number(a.total_duration) || interval);
+                      return s < slotMin && slotMin < s + dur;
+                    })
+                  : null;
+                const blockedItem = barberBlocks.find((b) => b.blocked_time === timeStr);
+
+                if (startingActive) {
+                  const dur = Math.max(interval, Number(startingActive.total_duration) || interval);
+                  const endTime = minutesToTime(slotMin + dur);
+                  const servicesText = (startingActive.services || []).map((s) => s.name).join(", ");
+                  const phoneValid = isRealPhone(startingActive.customer_phone);
+                  const phoneDisplay = phoneValid
+                    ? API.formatPhoneDisplay(startingActive.customer_phone)
+                    : "Telefon belirtilmedi";
+                  const gcalUrl = buildGoogleCalendarUrl(startingActive);
+                  const cardStateClass =
+                    startingActive.status === "completed"
+                      ? "is-completed"
+                      : startingActive.status === "cancelled"
+                      ? "is-cancelled"
+                      : "";
+
+                  slotRows.push(`
+                    <div class="cal-appt-card ${cardStateClass}">
+                      <div class="cal-appt-top">
+                        <span class="cal-appt-time">${escapeHtml(startingActive.appointment_time)} – ${escapeHtml(endTime)}</span>
+                        <span class="status-pill ${escapeHtml(startingActive.status)}">${escapeHtml(getStatusLabel(startingActive.status))}</span>
+                      </div>
+                      <div>
+                        <div style="font-weight: 700; color: var(--text-primary); font-size: 0.94rem;">
+                          ${escapeHtml(startingActive.customer_name)}
+                          <code style="font-size: 0.74rem; color: var(--gold); margin-left: 6px;">${escapeHtml(startingActive.tracking_code)}</code>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
+                          ${
+                            phoneValid
+                              ? `<a href="tel:0${escapeHtml(startingActive.customer_phone)}" class="phone-tel-link">${escapeHtml(phoneDisplay)}</a>`
+                              : `<span>${escapeHtml(phoneDisplay)}</span>`
+                          }
+                        </div>
+                      </div>
+                      <div style="font-size: 0.82rem; color: var(--text-primary);">
+                        ${escapeHtml(servicesText)}
+                        <span style="color: var(--gold-hover); font-weight: 700; margin-left: 4px;">(${escapeHtml(startingActive.total_price_text)})</span>
+                      </div>
+                      ${
+                        startingActive.notes
+                          ? `<div style="font-size: 0.76rem; color: var(--gold);">Not: ${escapeHtml(startingActive.notes)}</div>`
+                          : ""
+                      }
+                      <div class="cal-appt-actions">
+                        <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-cal-link">📅 Google Takvim</a>
+                        <button type="button" class="btn btn-xs btn-outline" data-action="download-ics" data-id="${escapeHtml(startingActive.id)}">📥 .ics</button>
+                        ${
+                          startingActive.status !== "completed"
+                            ? `<button type="button" class="btn btn-xs btn-success-soft" data-action="status" data-id="${escapeHtml(startingActive.id)}" data-status="completed">✓ Tamamlandı</button>`
+                            : ""
+                        }
+                        <button type="button" class="btn btn-xs btn-danger" data-action="status" data-id="${escapeHtml(startingActive.id)}" data-status="cancelled">✕ İptal</button>
+                      </div>
+                    </div>
+                  `);
+                } else if (continuingActive) {
+                  const endTime = minutesToTime(
+                    timeToMinutes(continuingActive.appointment_time) +
+                      Math.max(interval, Number(continuingActive.total_duration) || interval)
+                  );
+                  slotRows.push(`
+                    <div class="cal-continuation-slot">
+                      <span><strong>${escapeHtml(timeStr)}</strong> • ↳ Devam: ${escapeHtml(continuingActive.customer_name)}</span>
+                      <span>(${escapeHtml(endTime)}'e kadar)</span>
+                    </div>
+                  `);
+                } else if (blockedItem) {
+                  slotRows.push(`
+                    <div class="cal-blocked-slot">
+                      <div>
+                        <strong style="color: var(--danger);">${escapeHtml(timeStr)} • Kapatılmış Saat</strong>
+                        ${blockedItem.reason ? `<div>${escapeHtml(blockedItem.reason)}</div>` : ""}
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-outline btn-xs"
+                        data-action="unblock"
+                        data-id="${escapeHtml(blockedItem.id || "")}"
+                        data-barber="${escapeHtml(blockedItem.barber_id)}"
+                        data-date="${escapeHtml(blockedItem.blocked_date)}"
+                        data-time="${escapeHtml(blockedItem.blocked_time)}"
+                      >
+                        Aç
+                      </button>
+                    </div>
+                  `);
+                } else {
+                  slotRows.push(`
+                    <button
+                      type="button"
+                      class="cal-empty-slot"
+                      data-action="quick-create"
+                      data-barber="${escapeHtml(barber.id)}"
+                      data-date="${escapeHtml(targetDate)}"
+                      data-time="${escapeHtml(timeStr)}"
+                    >
+                      <span><strong>${escapeHtml(timeStr)}</strong> • Müsait</span>
+                      <span style="font-weight: 600; font-size: 0.78rem;">+ Randevu Ekle</span>
+                    </button>
+                  `);
+                }
+              }
+              slotsHtml = slotRows.join("");
+            }
+
+            return `
+              <div class="cal-barber-col">
+                <div class="cal-barber-header">
+                  <div class="cal-barber-head-top">
+                    <div class="cal-barber-identity">
+                      <span class="cal-avatar-sm">${escapeHtml(barber.initials)}</span>
+                      <div>
+                        <div style="font-family: var(--font-display); font-weight: 700; color: var(--text-primary); font-size: 1.04rem;">
+                          ${escapeHtml(barber.name)}
+                        </div>
+                        <div style="font-size: 0.76rem; color: var(--gold); font-weight: 600;">
+                          ${escapeHtml(barber.role)}
+                        </div>
+                      </div>
+                    </div>
+                    <span class="cal-count-badge">${activeAppts.length} Randevu</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-xs btn-block"
+                    data-action="download-barber-day-ics"
+                    data-barber="${escapeHtml(barber.id)}"
+                    data-date="${escapeHtml(targetDate)}"
+                  >
+                    📥 Bu Ustanın Günlük Takvimini İndir (.ics)
+                  </button>
+                </div>
+                <div class="cal-slots-list">${slotsHtml}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // =====================================================================
+      // Sekme 2: Randevu Listesi Tablosu
+      // =====================================================================
+
       function renderAppointmentsTable() {
         const list = adminState.appointments || [];
         if (list.length === 0) {
@@ -774,11 +1705,13 @@
         const rowsHtml = list
           .map((appt) => {
             const servicesText = (appt.services || []).map((s) => s.name).join(", ");
-            const phoneDisplay = API.formatPhoneDisplay(appt.customer_phone);
-            const waPhone = appt.customer_phone ? `90${appt.customer_phone}` : "";
+            const phoneValid = isRealPhone(appt.customer_phone);
+            const phoneDisplay = phoneValid ? API.formatPhoneDisplay(appt.customer_phone) : "Telefon belirtilmedi";
+            const waPhone = phoneValid ? `90${appt.customer_phone}` : "";
             const waMsg = encodeURIComponent(
               `Merhaba ${appt.customer_name}, ${DATA.shop.name} (${appt.appointment_date} ${appt.appointment_time}) randevunuz hakkında bilgi vermek istiyoruz. Takip Kodunuz: ${appt.tracking_code}`
             );
+            const gcalUrl = buildGoogleCalendarUrl(appt);
 
             return `
               <tr>
@@ -795,7 +1728,11 @@
                 </td>
                 <td>
                   <div class="phone-links">
-                    <a href="tel:0${escapeHtml(appt.customer_phone)}" class="phone-tel-link">${escapeHtml(phoneDisplay)}</a>
+                    ${
+                      phoneValid
+                        ? `<a href="tel:0${escapeHtml(appt.customer_phone)}" class="phone-tel-link">${escapeHtml(phoneDisplay)}</a>`
+                        : `<span style="font-size: 0.82rem; color: var(--text-muted);">${escapeHtml(phoneDisplay)}</span>`
+                    }
                     ${
                       waPhone
                         ? `<a href="https://wa.me/${escapeHtml(waPhone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="phone-wa-link">WhatsApp Mesaj</a>`
@@ -815,6 +1752,8 @@
                 </td>
                 <td>
                   <div class="row-actions">
+                    <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-cal-link">📅 Google Takvim</a>
+                    <button type="button" class="btn btn-xs btn-outline" data-action="download-ics" data-id="${escapeHtml(appt.id)}">📥 .ics</button>
                     ${
                       appt.status !== "completed"
                         ? `<button type="button" class="btn btn-xs btn-success-soft" data-action="status" data-id="${escapeHtml(appt.id)}" data-status="completed">Tamamlandı</button>`
@@ -850,6 +1789,87 @@
           </table>
         `;
       }
+
+      // =====================================================================
+      // Sekme 3: Dış Takvim & Telefon Eşitleme (Her Usta İçin Ayrı)
+      // =====================================================================
+
+      function getOriginBase() {
+        const org = global.location && global.location.origin;
+        if (org && org !== "null" && org.startsWith("http")) {
+          return org;
+        }
+        return "https://fidan-berber-salonu.pages.dev";
+      }
+
+      function renderCalendarSyncCards() {
+        const originBase = getOriginBase();
+        const token = encodeURIComponent(adminState.calendarToken || "fdn-local-calendar");
+
+        el.syncGrid.innerHTML = DATA.barbers
+          .map((barber) => {
+            const subUrl = `${originBase}/api/calendar?barber_id=${encodeURIComponent(barber.id)}&token=${token}`;
+            const activeCount = (adminState.appointments || []).filter(
+              (a) => a.barber_id === barber.id && a.status !== "cancelled"
+            ).length;
+
+            return `
+              <div class="sync-barber-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div class="cal-barber-identity">
+                    <span class="cal-avatar-sm">${escapeHtml(barber.initials)}</span>
+                    <div>
+                      <div style="font-family: var(--font-display); font-weight: 700; color: var(--text-primary); font-size: 1.06rem;">
+                        ${escapeHtml(barber.name)}
+                      </div>
+                      <div style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">
+                        ${escapeHtml(barber.role)}
+                      </div>
+                    </div>
+                  </div>
+                  <span class="cal-count-badge">${activeCount} Aktif</span>
+                </div>
+
+                <div>
+                  <label class="form-label" style="display: block; font-size: 0.78rem; margin-bottom: 6px;">
+                    Canlı Takvim Abonelik Adresi (iCal URL)
+                  </label>
+                  <div class="sync-url-row">
+                    <input type="text" class="sync-url-input" value="${escapeHtml(subUrl)}" readonly onclick="this.select()">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-xs"
+                      data-action="copy-sync-url"
+                      data-url="${escapeHtml(subUrl)}"
+                      data-barber-name="${escapeHtml(barber.name)}"
+                    >
+                      Bağlantıyı Kopyala
+                    </button>
+                  </div>
+                </div>
+
+                <p class="sync-help-text">
+                  Bu bağlantıyı ustanın iPhone (Ayarlar &gt; Takvim &gt; Hesap Ekle &gt; Takvim Aboneliği) veya Google Takvim (URL ile Ekle) uygulamasına bir kez eklediğinizde yeni randevular ustanın telefon takvimine ayrı olarak otomatik düşer.
+                </p>
+
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm btn-block"
+                  style="margin-top: auto;"
+                  data-action="download-barber-all-ics"
+                  data-barber="${escapeHtml(barber.id)}"
+                >
+                  📥 Bu Ustanın Tüm Randevularını İndir (.ics)
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // =====================================================================
+      // Sekme 4: Kapatılan Saatler
+      // =====================================================================
 
       function renderBlockedSlotsList() {
         const list = adminState.blockedSlots || [];
@@ -888,6 +1908,10 @@
           .join("");
       }
 
+      // =====================================================================
+      // Veri Yükleme & Oturum Yönetimi
+      // =====================================================================
+
       async function loadDashboardData() {
         const showAll = el.allDatesToggle.checked;
         const dateVal = showAll ? "" : el.dateFilter.value;
@@ -903,7 +1927,7 @@
 
         if (!res || !res.ok) {
           if (res && res.status === 401) {
-            handleLogout(res.error || "Oturum geçersiz. Lütfen PIN kodunu tekrar giriniz.");
+            handleLogout(res.error || "Oturum geçersiz. Lütfen yönetici şifresini tekrar giriniz.");
             return false;
           }
           showToast((res && res.error) || "Veriler yüklenemedi.", "error");
@@ -913,8 +1937,15 @@
         updateSourceBadge(res.source);
         adminState.appointments = res.appointments || [];
         adminState.blockedSlots = res.blockedSlots || [];
+        if (res.calendarToken) {
+          adminState.calendarToken = res.calendarToken;
+        }
+        adminState.hasCustomPin = Boolean(res.hasCustomPin);
+
         updateKpis();
+        renderBarberCalendars();
         renderAppointmentsTable();
+        renderCalendarSyncCards();
         renderBlockedSlotsList();
         return true;
       }
@@ -942,7 +1973,7 @@
       async function attemptLogin(pin) {
         adminState.pin = String(pin || "").trim();
         if (!adminState.pin) {
-          el.loginError.textContent = "Lütfen PIN kodunu giriniz.";
+          el.loginError.textContent = "Lütfen yönetici şifresini giriniz.";
           el.loginError.classList.remove("hidden");
           return;
         }
@@ -970,7 +2001,60 @@
       }
 
       // =====================================================================
-      // Hızlı Fiyat Tarifesi Düzenleme & data.js Çıktı Aracı
+      // Yönetici Yeni Randevu Oluşturma Modalı
+      // =====================================================================
+
+      function getSelectedCreateServices() {
+        const selected = [];
+        el.createServicesList.querySelectorAll("input[type='checkbox']:checked").forEach((cb) => {
+          const srv = DATA.services.find((s) => s.id === cb.value);
+          if (srv) selected.push(srv);
+        });
+        return selected;
+      }
+
+      function updateCreateModalTotals() {
+        const selected = getSelectedCreateServices();
+        const totalDuration = selected.reduce((sum, s) => sum + (Number(s.duration) || 30), 0);
+        el.createTotalDuration.textContent = `${totalDuration} dk`;
+        el.createTotalPrice.textContent = DATA.formatTotalPrice(selected);
+
+        el.createServicesList.querySelectorAll(".create-service-item").forEach((label) => {
+          const cb = label.querySelector("input[type='checkbox']");
+          label.classList.toggle("is-checked", Boolean(cb && cb.checked));
+        });
+      }
+
+      function resetCreateModalForm(preset = {}) {
+        el.createForm.reset();
+        el.createForm.classList.remove("hidden");
+        el.createSuccessBox.classList.add("hidden");
+        el.createFormError.classList.add("hidden");
+        adminState.lastCreatedAppointment = null;
+
+        el.createBarberSelect.value =
+          preset.barberId || el.barberFilter.value || (DATA.barbers[0] && DATA.barbers[0].id) || "";
+        el.createDateInput.value = preset.date || el.dateFilter.value || API.getIstanbulTodayDate();
+        if (preset.time) {
+          el.createTimeSelect.value = preset.time;
+        }
+        updateCreateModalTotals();
+      }
+
+      function openCreateModal(preset = {}) {
+        resetCreateModalForm(preset);
+        el.createModal.classList.remove("hidden");
+        setTimeout(() => {
+          if (el.createCustomerName) el.createCustomerName.focus();
+        }, 40);
+      }
+
+      function closeCreateModal() {
+        el.createModal.classList.add("hidden");
+      }
+
+      // =====================================================================
+      // Sekme 5: Hızlı Fiyat Tarifesi Düzenleme & data.js Çıktı Aracı
       // =====================================================================
 
       function collectPricingInputsMap() {
@@ -1037,10 +2121,71 @@
         doc.querySelectorAll(".admin-tab-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.getAttribute("data-admin-tab") === tabName);
         });
-        ["appointments", "blocks", "pricing"].forEach((name) => {
+        ["calendars", "appointments", "sync", "blocks", "pricing", "security"].forEach((name) => {
           const panel = doc.getElementById(`tab-${name}`);
           if (panel) panel.classList.toggle("hidden", name !== tabName);
         });
+      }
+
+      async function handleStatusAction(btn) {
+        const id = Number(btn.getAttribute("data-id"));
+        const status = btn.getAttribute("data-status");
+        btn.disabled = true;
+        const res = await API.adminUpdateStatus(adminState.pin, { id, status });
+        if (res && res.ok) {
+          showToast(res.message || "Randevu durumu güncellendi.", "success");
+          await loadDashboardData();
+        } else {
+          showToast((res && res.error) || "Durum güncellenemedi.", "error");
+          btn.disabled = false;
+        }
+      }
+
+      async function handleUnblockAction(btn) {
+        btn.disabled = true;
+        const idAttr = btn.getAttribute("data-id");
+        const payload = {
+          action: "unblock",
+          id: idAttr ? Number(idAttr) : undefined,
+          barber_id: btn.getAttribute("data-barber"),
+          blocked_date: btn.getAttribute("data-date"),
+          blocked_time: btn.getAttribute("data-time"),
+        };
+        const res = await API.adminToggleBlock(adminState.pin, payload);
+        if (res && res.ok) {
+          showToast(res.message || "Saat tekrar randevuya açıldı.", "success");
+          await loadDashboardData();
+        } else {
+          showToast((res && res.error) || "Saat açılamadı.", "error");
+          btn.disabled = false;
+        }
+      }
+
+      async function handleDownloadBarberAllIcs(barberId) {
+        const barber = getBarberById(barberId);
+        const barberName = barber ? barber.name : barberId;
+
+        if (adminState.dataSource === "api" && adminState.calendarToken) {
+          const url = `/api/calendar?barber_id=${encodeURIComponent(barberId)}&token=${encodeURIComponent(adminState.calendarToken)}&download=1`;
+          global.open(url, "_blank", "noopener,noreferrer");
+          showToast(`${barberName} takvimi indiriliyor...`, "success");
+          return;
+        }
+
+        // Yerel modda o ustanın tüm aktif randevularını çekip .ics üret
+        const res = await API.adminGetData(adminState.pin, { barberId, all: true });
+        if (!res || !res.ok) {
+          showToast((res && res.error) || "Usta randevuları alınamadı.", "error");
+          return;
+        }
+        const activeList = (res.appointments || []).filter((a) => a.status !== "cancelled");
+        if (activeList.length === 0) {
+          showToast(`${barberName} için aktif randevu bulunamadı.`, "info");
+          return;
+        }
+        const ics = buildIcsCalendarContent(activeList, `${DATA.shop.name} - ${barberName}`);
+        triggerIcsDownload(`fidan-${barberId}-takvim.ics`, ics);
+        showToast(`${barberName} için ${activeList.length} randevuluk takvim indirildi.`, "success");
       }
 
       function bindEvents() {
@@ -1051,30 +2196,85 @@
 
         el.logoutBtn.addEventListener("click", () => handleLogout());
 
-        el.dateFilter.addEventListener("change", loadDashboardData);
+        el.dateFilter.addEventListener("change", () => {
+          el.blockDateInput.value = el.dateFilter.value || API.getIstanbulTodayDate();
+          loadDashboardData();
+        });
         el.allDatesToggle.addEventListener("change", loadDashboardData);
         el.barberFilter.addEventListener("change", loadDashboardData);
         el.refreshBtn.addEventListener("click", loadDashboardData);
+        el.openCreateModalBtn.addEventListener("click", () => openCreateModal());
 
         doc.querySelectorAll(".admin-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => switchTab(btn.getAttribute("data-admin-tab")));
         });
 
-        // Randevu durum güncelleme butonları
-        el.appointmentsContainer.addEventListener("click", async (e) => {
-          const btn = e.target.closest("button[data-action='status']");
+        // Sekme 1 (Usta Takvimleri) aksiyonları
+        el.calendarsGrid.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-action]");
           if (!btn) return;
-          const id = Number(btn.getAttribute("data-id"));
-          const status = btn.getAttribute("data-status");
+          const action = btn.getAttribute("data-action");
 
-          btn.disabled = true;
-          const res = await API.adminUpdateStatus(adminState.pin, { id, status });
-          if (res && res.ok) {
-            showToast(res.message || "Durum güncellendi.", "success");
-            await loadDashboardData();
-          } else {
-            showToast((res && res.error) || "Durum güncellenemedi.", "error");
-            btn.disabled = false;
+          if (action === "quick-create") {
+            openCreateModal({
+              barberId: btn.getAttribute("data-barber"),
+              date: btn.getAttribute("data-date"),
+              time: btn.getAttribute("data-time"),
+            });
+            return;
+          }
+          if (action === "download-ics") {
+            downloadSingleAppointmentIcs(findAppointmentById(btn.getAttribute("data-id")));
+            return;
+          }
+          if (action === "download-barber-day-ics") {
+            const barberId = btn.getAttribute("data-barber");
+            const dateStr = btn.getAttribute("data-date");
+            const barberName = getBarberName(barberId);
+            const list = (adminState.appointments || []).filter(
+              (a) => a.barber_id === barberId && a.appointment_date === dateStr && a.status !== "cancelled"
+            );
+            if (list.length === 0) {
+              showToast(`${barberName} için bu tarihte aktif randevu yok.`, "info");
+              return;
+            }
+            const ics = buildIcsCalendarContent(list, `${DATA.shop.name} - ${barberName} (${dateStr})`);
+            triggerIcsDownload(`fidan-${barberId}-${dateStr}.ics`, ics);
+            showToast(`${barberName} (${dateStr}) günlük takvimi indirildi.`, "success");
+            return;
+          }
+          if (action === "status") {
+            await handleStatusAction(btn);
+            return;
+          }
+          if (action === "unblock") {
+            await handleUnblockAction(btn);
+          }
+        });
+
+        // Sekme 2 (Randevu Listesi) aksiyonları
+        el.appointmentsContainer.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-action]");
+          if (!btn) return;
+          const action = btn.getAttribute("data-action");
+          if (action === "download-ics") {
+            downloadSingleAppointmentIcs(findAppointmentById(btn.getAttribute("data-id")));
+          } else if (action === "status") {
+            await handleStatusAction(btn);
+          }
+        });
+
+        // Sekme 3 (Dış Takvim & Telefon Eşitleme) aksiyonları
+        el.syncGrid.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-action]");
+          if (!btn) return;
+          const action = btn.getAttribute("data-action");
+          if (action === "copy-sync-url") {
+            const url = btn.getAttribute("data-url");
+            const name = btn.getAttribute("data-barber-name") || "Usta";
+            await copyTextToClipboard(url, `${name} takvim bağlantısı panoya kopyalandı!`);
+          } else if (action === "download-barber-all-ics") {
+            await handleDownloadBarberAllIcs(btn.getAttribute("data-barber"));
           }
         });
 
@@ -1108,26 +2308,117 @@
         el.blocksList.addEventListener("click", async (e) => {
           const btn = e.target.closest("button[data-action='unblock']");
           if (!btn) return;
-          btn.disabled = true;
-          const idAttr = btn.getAttribute("data-id");
-          const payload = {
-            action: "unblock",
-            id: idAttr ? Number(idAttr) : undefined,
-            barber_id: btn.getAttribute("data-barber"),
-            blocked_date: btn.getAttribute("data-date"),
-            blocked_time: btn.getAttribute("data-time"),
-          };
-          const res = await API.adminToggleBlock(adminState.pin, payload);
-          if (res && res.ok) {
-            showToast(res.message || "Saat tekrar açıldı.", "success");
-            await loadDashboardData();
-          } else {
-            showToast((res && res.error) || "Saat açılamadı.", "error");
-            btn.disabled = false;
+          await handleUnblockAction(btn);
+        });
+
+        // Yeni Randevu Modalı olayları
+        el.closeCreateModalBtn.addEventListener("click", closeCreateModal);
+        el.createDoneBtn.addEventListener("click", closeCreateModal);
+        el.createAnotherBtn.addEventListener("click", () => {
+          resetCreateModalForm({
+            barberId: el.createBarberSelect.value,
+            date: el.createDateInput.value,
+          });
+        });
+        el.createModal.addEventListener("click", (e) => {
+          if (e.target === el.createModal) closeCreateModal();
+        });
+        doc.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !el.createModal.classList.contains("hidden")) {
+            closeCreateModal();
           }
         });
 
-        // Hızlı fiyat tarifesi önizleme olayları
+        el.createServicesList.addEventListener("change", updateCreateModalTotals);
+        el.createSuccessIcsBtn.addEventListener("click", () => {
+          if (adminState.lastCreatedAppointment) {
+            downloadSingleAppointmentIcs(adminState.lastCreatedAppointment);
+          }
+        });
+
+        el.createForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          el.createFormError.classList.add("hidden");
+
+          const barberId = el.createBarberSelect.value;
+          const barber = getBarberById(barberId);
+          const dateVal = el.createDateInput.value;
+          const timeVal = el.createTimeSelect.value;
+          const selectedServices = getSelectedCreateServices();
+          const customerName = el.createCustomerName.value.trim();
+          const customerPhone = el.createCustomerPhone.value.trim();
+          const notes = el.createNotes.value.trim();
+
+          if (!barber || !dateVal || !timeVal) {
+            el.createFormError.textContent = "Lütfen usta, tarih ve saat seçiniz.";
+            el.createFormError.classList.remove("hidden");
+            return;
+          }
+          if (selectedServices.length === 0) {
+            el.createFormError.textContent = "Lütfen en az 1 hizmet seçiniz.";
+            el.createFormError.classList.remove("hidden");
+            return;
+          }
+          if (customerName.length < 2) {
+            el.createFormError.textContent = "Lütfen müşteri adını giriniz.";
+            el.createFormError.classList.remove("hidden");
+            el.createCustomerName.focus();
+            return;
+          }
+
+          const totalDuration = Math.max(
+            DATA.shop.slotIntervalMinutes || 30,
+            selectedServices.reduce((sum, s) => sum + (Number(s.duration) || 30), 0)
+          );
+          const totalPriceText = DATA.formatTotalPrice(selectedServices);
+          const servicesPayload = selectedServices.map((s) => ({
+            id: s.id,
+            name: s.name,
+            duration: s.duration,
+            priceText: DATA.formatServicePrice(s),
+          }));
+
+          el.createSubmitBtn.disabled = true;
+          el.createSubmitBtn.textContent = "Kaydediliyor...";
+          try {
+            const res = await API.adminCreateAppointment(adminState.pin, {
+              customer_name: customerName,
+              customer_phone: customerPhone,
+              barber_id: barber.id,
+              barber_name: barber.name,
+              services: servicesPayload,
+              total_duration: totalDuration,
+              total_price_text: totalPriceText,
+              appointment_date: dateVal,
+              appointment_time: timeVal,
+              notes,
+            });
+
+            if (!res || !res.ok || !res.appointment) {
+              el.createFormError.textContent = (res && res.error) || "Randevu oluşturulamadı.";
+              el.createFormError.classList.remove("hidden");
+              return;
+            }
+
+            adminState.lastCreatedAppointment = res.appointment;
+            el.dateFilter.value = dateVal;
+            el.allDatesToggle.checked = false;
+            await loadDashboardData();
+
+            el.createForm.classList.add("hidden");
+            el.createSuccessBox.classList.remove("hidden");
+            el.createSuccessCode.textContent = res.appointment.tracking_code;
+            el.createSuccessInfo.textContent =
+              `${res.appointment.barber_name} • ${formatDateTurkish(res.appointment.appointment_date)} ${res.appointment.appointment_time} • ${res.appointment.customer_name}`;
+            el.createSuccessGcalBtn.href = buildGoogleCalendarUrl(res.appointment);
+            showToast("Randevu ustanın takvimine eklendi!", "success");
+          } finally {
+            el.createSubmitBtn.disabled = false;
+            el.createSubmitBtn.textContent = "Randevuyu Kaydet";
+          }
+        });
+
+        // Fiyat önizleme olayları
         el.pricingGrid.addEventListener("input", updatePricingCodePreview);
 
         el.pricingSaveBtn.addEventListener("click", () => {
@@ -1145,23 +2436,66 @@
 
         el.pricingCopyBtn.addEventListener("click", async () => {
           updatePricingCodePreview();
-          const text = el.pricingCodePreview.textContent;
+          await copyTextToClipboard(
+            el.pricingCodePreview.textContent,
+            "data.js formatındaki fiyat listesi panoya kopyalandı!"
+          );
+        });
+
+        // Sekme 6: Şifre değiştirme
+        el.changePinForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          el.secFeedback.classList.add("hidden");
+
+          const currentPin = el.secCurrentPin.value.trim();
+          const newPin = el.secNewPin.value.trim();
+          const confirmPin = el.secConfirmPin.value.trim();
+
+          const showSecError = (msg) => {
+            el.secFeedback.textContent = msg;
+            el.secFeedback.style.color = "var(--danger)";
+            el.secFeedback.classList.remove("hidden");
+          };
+
+          if (!currentPin || currentPin !== adminState.pin) {
+            showSecError("Mevcut şifreniz hatalı.");
+            return;
+          }
+          if (newPin.length < 4) {
+            showSecError("Yeni şifre en az 4 karakter olmalıdır.");
+            return;
+          }
+          if (newPin !== confirmPin) {
+            showSecError("Yeni şifreler birbiriyle eşleşmiyor.");
+            return;
+          }
+
+          el.secSubmitBtn.disabled = true;
+          el.secSubmitBtn.textContent = "Güncelleniyor...";
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(text);
-              showToast("data.js formatındaki fiyat listesi panoya kopyalandı!", "success");
+            const res = await API.adminChangePin(currentPin, newPin);
+            if (!res || !res.ok) {
+              showSecError((res && res.error) || "Şifre güncellenemedi.");
               return;
             }
-          } catch {
-            // Fallback kopyalama
+
+            adminState.pin = newPin;
+            adminState.hasCustomPin = true;
+            try {
+              global.sessionStorage.setItem(SESSION_PIN_KEY, newPin);
+            } catch {
+              // yoksay
+            }
+
+            el.changePinForm.reset();
+            el.secFeedback.textContent = res.message || "Yönetici şifresi başarıyla güncellendi.";
+            el.secFeedback.style.color = "var(--success)";
+            el.secFeedback.classList.remove("hidden");
+            showToast("Yönetici şifresi güncellendi!", "success");
+          } finally {
+            el.secSubmitBtn.disabled = false;
+            el.secSubmitBtn.textContent = "Şifreyi Güncelle";
           }
-          const ta = doc.createElement("textarea");
-          ta.value = text;
-          doc.body.appendChild(ta);
-          ta.select();
-          doc.execCommand("copy");
-          ta.remove();
-          showToast("data.js formatındaki fiyat listesi panoya kopyalandı!", "success");
         });
       }
 

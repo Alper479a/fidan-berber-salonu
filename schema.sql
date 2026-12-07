@@ -41,3 +41,10 @@ CREATE INDEX IF NOT EXISTS idx_appointments_tracking
 
 CREATE INDEX IF NOT EXISTS idx_blocked_slots_date_barber
   ON blocked_slots (blocked_date, barber_id);
+
+-- Yönetici ayarları (özel şifre özeti ve takvim abonelik anahtarı)
+CREATE TABLE IF NOT EXISTS admin_settings (
+  setting_key TEXT PRIMARY KEY,
+  setting_value TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

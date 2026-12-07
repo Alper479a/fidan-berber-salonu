@@ -14,6 +14,8 @@
   const STORAGE_APPOINTMENTS_KEY = "fidan_local_appointments_v1";
   const STORAGE_BLOCKS_KEY = "fidan_local_blocks_v1";
   const STORAGE_SEEDED_KEY = "fidan_local_seeded_v1";
+  const STORAGE_ADMIN_PIN_KEY = "fidan_local_admin_pin_v1";
+  const STORAGE_CAL_TOKEN_KEY = "fidan_local_cal_token_v1";
   const DEFAULT_LOCAL_ADMIN_PIN = "1453";
   const SLOT_BLOCK_MINUTES = 30;
   const TRACKING_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -569,8 +571,50 @@
     };
   }
 
+  function getEffectiveLocalAdminPin() {
+    try {
+      const saved = global.localStorage && global.localStorage.getItem(STORAGE_ADMIN_PIN_KEY);
+      if (saved && saved.trim().length > 0) {
+        return saved.trim();
+      }
+    } catch {
+      // Yoksay
+    }
+    return DEFAULT_LOCAL_ADMIN_PIN;
+  }
+
+  function hasLocalCustomPin() {
+    try {
+      const saved = global.localStorage && global.localStorage.getItem(STORAGE_ADMIN_PIN_KEY);
+      return Boolean(saved && saved.trim().length > 0);
+    } catch {
+      return false;
+    }
+  }
+
+  function getOrCreateLocalCalendarToken() {
+    try {
+      if (global.localStorage) {
+        const existing = global.localStorage.getItem(STORAGE_CAL_TOKEN_KEY);
+        if (existing && existing.trim().length >= 8) {
+          return existing.trim();
+        }
+        const token = `fdn-${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36).slice(-4)}`;
+        global.localStorage.setItem(STORAGE_CAL_TOKEN_KEY, token);
+        return token;
+      }
+    } catch {
+      // Yoksay
+    }
+    return "fdn-local-calendar";
+  }
+
   function verifyLocalAdminPin(pin) {
-    return String(pin || "").trim() === DEFAULT_LOCAL_ADMIN_PIN;
+    return String(pin || "").trim() === getEffectiveLocalAdminPin();
+  }
+
+  function encodeAdminPinHeader(pin) {
+    return encodeURIComponent(String(pin || "").trim());
   }
 
   function localAdminGetData(pin, { date, barberId, all } = {}) {
@@ -632,6 +676,177 @@
       status: 200,
       appointments,
       blockedSlots,
+      calendarToken: getOrCreateLocalCalendarToken(),
+      hasCustomPin: hasLocalCustomPin(),
+      source: "local",
+    };
+  }
+
+  function localAdminCreateAppointment(pin, body) {
+    if (!verifyLocalAdminPin(pin)) {
+      return {
+        ok: false,
+        status: 401,
+        error: "Yetkisiz erişim. Yönetici şifresi hatalı veya eksik.",
+        source: "local",
+      };
+    }
+
+    const customerName = sanitizeText(body.customer_name, 100);
+    const normalizedPhone = normalizePhone(body.customer_phone) || "0000000000";
+    const barberId = sanitizeText(body.barber_id, 64);
+    const barberName = sanitizeText(body.barber_name, 100) || barberId;
+    const servicesList = Array.isArray(body.services) ? body.services : [];
+    const appointmentDate = sanitizeText(body.appointment_date, 10);
+    const appointmentTime = sanitizeText(body.appointment_time, 5);
+    const notes = sanitizeText(body.notes, 500);
+
+    const parsedDuration = Number(body.total_duration);
+    const totalDuration =
+      Number.isFinite(parsedDuration) && parsedDuration >= 15 && parsedDuration <= 480
+        ? Math.round(parsedDuration)
+        : 30;
+    const totalPriceText = sanitizeText(body.total_price_text, 64) || "Belirtilmedi";
+
+    if (
+      !customerName ||
+      !barberId ||
+      servicesList.length === 0 ||
+      !appointmentDate ||
+      !appointmentTime
+    ) {
+      return {
+        ok: false,
+        status: 400,
+        error: "Lütfen müşteri adı, usta, en az 1 hizmet, tarih ve saat alanlarını doldurunuz.",
+        source: "local",
+      };
+    }
+
+    if (!isValidDate(appointmentDate)) {
+      return {
+        ok: false,
+        status: 400,
+        error: "Geçersiz randevu tarihi formatı (YYYY-MM-DD).",
+        source: "local",
+      };
+    }
+
+    if (!isValidTime(appointmentTime)) {
+      return {
+        ok: false,
+        status: 400,
+        error: "Geçersiz randevu saati formatı (HH:MM).",
+        source: "local",
+      };
+    }
+
+    const appointments = getLocalAppointments();
+    const blocks = getLocalBlocks();
+    const newStart = timeToMinutes(appointmentTime);
+    const newEnd = newStart + totalDuration;
+
+    const hasAppointmentConflict = appointments.some((row) => {
+      if (row.barber_id !== barberId || row.appointment_date !== appointmentDate) return false;
+      if (row.status === "cancelled") return false;
+      if (!isValidTime(row.appointment_time)) return false;
+      const existStart = timeToMinutes(row.appointment_time);
+      const existDuration = Math.max(
+        SLOT_BLOCK_MINUTES,
+        Number(row.total_duration) || SLOT_BLOCK_MINUTES
+      );
+      const existEnd = existStart + existDuration;
+      return newStart < existEnd && newEnd > existStart;
+    });
+
+    const hasBlockedConflict = blocks.some((row) => {
+      if (row.barber_id !== barberId || row.blocked_date !== appointmentDate) return false;
+      if (!isValidTime(row.blocked_time)) return false;
+      const blockStart = timeToMinutes(row.blocked_time);
+      const blockEnd = blockStart + SLOT_BLOCK_MINUTES;
+      return newStart < blockEnd && newEnd > blockStart;
+    });
+
+    if (hasAppointmentConflict || hasBlockedConflict) {
+      return {
+        ok: false,
+        status: 409,
+        error: "Seçilen ustanın bu saat dilimi dolu veya kapalı.",
+        source: "local",
+      };
+    }
+
+    const existingCodes = new Set(
+      appointments.map((a) => String(a.tracking_code || "").toUpperCase())
+    );
+    const trackingCode = generateTrackingCode(existingCodes);
+
+    const newAppointment = {
+      id: nextLocalId(appointments),
+      tracking_code: trackingCode,
+      customer_name: customerName,
+      customer_phone: normalizedPhone,
+      barber_id: barberId,
+      barber_name: barberName,
+      services: servicesList,
+      services_json: JSON.stringify(servicesList),
+      total_duration: totalDuration,
+      total_price_text: totalPriceText,
+      appointment_date: appointmentDate,
+      appointment_time: appointmentTime,
+      notes,
+      status: "confirmed",
+      created_at: new Date().toISOString(),
+    };
+
+    appointments.push(newAppointment);
+    writeLocalArray(STORAGE_APPOINTMENTS_KEY, appointments);
+
+    return {
+      ok: true,
+      status: 201,
+      appointment: newAppointment,
+      source: "local",
+    };
+  }
+
+  function localAdminChangePin(currentPin, body) {
+    if (!verifyLocalAdminPin(currentPin)) {
+      return {
+        ok: false,
+        status: 401,
+        error: "Mevcut yönetici şifresi hatalı.",
+        source: "local",
+      };
+    }
+
+    const nextPin = sanitizeText(body && body.new_pin, 64);
+    if (!nextPin || nextPin.length < 4) {
+      return {
+        ok: false,
+        status: 400,
+        error: "Yeni şifre en az 4 karakter olmalıdır.",
+        source: "local",
+      };
+    }
+
+    try {
+      if (global.localStorage) {
+        global.localStorage.setItem(STORAGE_ADMIN_PIN_KEY, nextPin);
+      }
+    } catch {
+      return {
+        ok: false,
+        status: 500,
+        error: "Yeni şifre tarayıcıya kaydedilemedi.",
+        source: "local",
+      };
+    }
+
+    return {
+      ok: true,
+      status: 200,
+      message: "Yönetici şifresi başarıyla güncellendi.",
       source: "local",
     };
   }
@@ -924,7 +1139,7 @@
         method: "GET",
         headers: {
           Accept: "application/json",
-          "X-Admin-Pin": String(pin || "").trim(),
+          "X-Admin-Pin": encodeAdminPinHeader(pin),
         },
       },
       () => localAdminGetData(pin, { date, barberId, all })
@@ -939,7 +1154,7 @@
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          "X-Admin-Pin": String(pin || "").trim(),
+          "X-Admin-Pin": encodeAdminPinHeader(pin),
         },
         body: JSON.stringify({ id, tracking_code, status }),
       },
@@ -955,11 +1170,45 @@
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          "X-Admin-Pin": String(pin || "").trim(),
+          "X-Admin-Pin": encodeAdminPinHeader(pin),
         },
         body: JSON.stringify(payload),
       },
       () => localAdminToggleBlock(pin, payload)
+    );
+  }
+
+  function adminCreateAppointment(pin, payload) {
+    const body = Object.assign({}, payload, { action: "create_appointment" });
+    return requestWithFallback(
+      "/api/admin",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "X-Admin-Pin": encodeAdminPinHeader(pin),
+        },
+        body: JSON.stringify(body),
+      },
+      () => localAdminCreateAppointment(pin, body)
+    );
+  }
+
+  function adminChangePin(currentPin, newPin) {
+    const body = { action: "change_pin", new_pin: String(newPin || "").trim() };
+    return requestWithFallback(
+      "/api/admin",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "X-Admin-Pin": encodeAdminPinHeader(currentPin),
+        },
+        body: JSON.stringify(body),
+      },
+      () => localAdminChangePin(currentPin, body)
     );
   }
 
@@ -970,6 +1219,8 @@
   global.FidanAPI = {
     STORAGE_APPOINTMENTS_KEY,
     STORAGE_BLOCKS_KEY,
+    STORAGE_ADMIN_PIN_KEY,
+    STORAGE_CAL_TOKEN_KEY,
     DEFAULT_LOCAL_ADMIN_PIN,
     normalizePhone,
     formatPhoneDisplay,
@@ -982,5 +1233,7 @@
     adminGetData,
     adminUpdateStatus,
     adminToggleBlock,
+    adminCreateAppointment,
+    adminChangePin,
   };
 })(window);

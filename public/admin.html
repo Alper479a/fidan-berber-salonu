@@ -289,6 +289,18 @@
       white-space: nowrap;
     }
 
+    .cal-barber-actions,
+    .sync-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cal-barber-actions > *,
+    .sync-card-actions > * {
+      flex: 1 1 130px;
+    }
+
     .cal-slots-list {
       padding: 12px;
       display: flex;
@@ -1297,6 +1309,57 @@
         return `https://calendar.google.com/calendar/render?${params.toString()}`;
       }
 
+      function buildGoogleCalendarDayUrl(barberName, dateStr, dayAppointments) {
+        const list = (dayAppointments || [])
+          .filter((a) => a && a.status !== "cancelled")
+          .slice()
+          .sort((a, b) => timeToMinutes(a.appointment_time) - timeToMinutes(b.appointment_time));
+
+        if (list.length === 0) return null;
+        if (list.length === 1) {
+          return buildGoogleCalendarUrl(list[0]);
+        }
+
+        const firstStartTime = list[0].appointment_time;
+        const firstStartMin = timeToMinutes(firstStartTime);
+        let maxEndMin = firstStartMin + 30;
+        let totalDurationMinutes = 0;
+
+        const detailLines = list.map((a) => {
+          const startMin = timeToMinutes(a.appointment_time);
+          const dur = Math.max(15, Number(a.total_duration) || 30);
+          const endTime = minutesToTime(startMin + dur);
+          if (startMin + dur > maxEndMin) {
+            maxEndMin = startMin + dur;
+          }
+          totalDurationMinutes += dur;
+
+          const servicesText = (a.services || []).map((s) => s.name).join(", ");
+          const phoneText = isRealPhone(a.customer_phone)
+            ? API.formatPhoneDisplay(a.customer_phone)
+            : "Belirtilmedi";
+
+          return `• ${a.appointment_time} – ${endTime} | ${a.customer_name} — ${servicesText} (${a.total_price_text}) | Tel: ${phoneText} | Kod: ${a.tracking_code}${a.notes ? ` | Not: ${a.notes}` : ""}`;
+        });
+
+        detailLines.push(
+          "",
+          `Toplam: ${list.length} Randevu • Toplam Hizmet Süresi: ${totalDurationMinutes} dk`
+        );
+
+        const dtStart = formatUtcCalendarTimestamp(dateStr, firstStartTime, 0);
+        const dtEnd = formatUtcCalendarTimestamp(dateStr, firstStartTime, maxEndMin - firstStartMin);
+
+        const params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: `[${barberName}] Günlük Randevu Programı (${list.length} Randevu)`,
+          dates: `${dtStart}/${dtEnd}`,
+          details: detailLines.join("\n"),
+          location: DATA.shop.address,
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
       function buildIcsCalendarContent(appointmentsList, calendarName) {
         const dtStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
         const lines = [
@@ -1673,15 +1736,26 @@
                     </div>
                     <span class="cal-count-badge">${activeAppts.length} Randevu</span>
                   </div>
-                  <button
-                    type="button"
-                    class="btn btn-outline btn-xs btn-block"
-                    data-action="download-barber-day-ics"
-                    data-barber="${escapeHtml(barber.id)}"
-                    data-date="${escapeHtml(targetDate)}"
-                  >
-                    📥 Bu Ustanın Günlük Takvimini İndir (.ics)
-                  </button>
+                  <div class="cal-barber-actions">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-xs"
+                      data-action="gcal-barber-day"
+                      data-barber="${escapeHtml(barber.id)}"
+                      data-date="${escapeHtml(targetDate)}"
+                    >
+                      📅 Google Takvim (Tüm Gün)
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline btn-xs"
+                      data-action="download-barber-day-ics"
+                      data-barber="${escapeHtml(barber.id)}"
+                      data-date="${escapeHtml(targetDate)}"
+                    >
+                      📥 İndir (.ics)
+                    </button>
+                  </div>
                 </div>
                 <div class="cal-slots-list">${slotsHtml}</div>
               </div>
@@ -1799,7 +1873,7 @@
         if (org && org !== "null" && org.startsWith("http")) {
           return org;
         }
-        return "https://fidan-berber-salonu.pages.dev";
+        return "https://fidanberbersalonu.com";
       }
 
       function renderCalendarSyncCards() {
@@ -1809,6 +1883,7 @@
         el.syncGrid.innerHTML = DATA.barbers
           .map((barber) => {
             const subUrl = `${originBase}/api/calendar?barber_id=${encodeURIComponent(barber.id)}&token=${token}`;
+            const gcalSyncUrl = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(subUrl.replace(/^https?:\/\//i, "webcal://"))}`;
             const activeCount = (adminState.appointments || []).filter(
               (a) => a.barber_id === barber.id && a.status !== "cancelled"
             ).length;
@@ -1852,15 +1927,24 @@
                   Bu bağlantıyı ustanın iPhone (Ayarlar &gt; Takvim &gt; Hesap Ekle &gt; Takvim Aboneliği) veya Google Takvim (URL ile Ekle) uygulamasına bir kez eklediğinizde yeni randevular ustanın telefon takvimine ayrı olarak otomatik düşer.
                 </p>
 
-                <button
-                  type="button"
-                  class="btn btn-outline btn-sm btn-block"
-                  style="margin-top: auto;"
-                  data-action="download-barber-all-ics"
-                  data-barber="${escapeHtml(barber.id)}"
-                >
-                  📥 Bu Ustanın Tüm Randevularını İndir (.ics)
-                </button>
+                <div class="sync-card-actions" style="margin-top: auto;">
+                  <a
+                    href="${escapeHtml(gcalSyncUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    📅 Google Takvim'e Bağla
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm"
+                    data-action="download-barber-all-ics"
+                    data-barber="${escapeHtml(barber.id)}"
+                  >
+                    📥 Tümünü İndir (.ics)
+                  </button>
+                </div>
               </div>
             `;
           })
@@ -2225,6 +2309,23 @@
           }
           if (action === "download-ics") {
             downloadSingleAppointmentIcs(findAppointmentById(btn.getAttribute("data-id")));
+            return;
+          }
+          if (action === "gcal-barber-day") {
+            const barberId = btn.getAttribute("data-barber");
+            const dateStr = btn.getAttribute("data-date");
+            const barberName = getBarberName(barberId);
+            const list = (adminState.appointments || []).filter(
+              (a) => a.barber_id === barberId && a.appointment_date === dateStr && a.status !== "cancelled"
+            );
+            if (list.length === 0) {
+              showToast(`${barberName} için bu tarihte aktif randevu yok.`, "info");
+              return;
+            }
+            const gcalUrl = buildGoogleCalendarDayUrl(barberName, dateStr, list);
+            if (gcalUrl) {
+              global.open(gcalUrl, "_blank", "noopener,noreferrer");
+            }
             return;
           }
           if (action === "download-barber-day-ics") {
